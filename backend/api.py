@@ -1,10 +1,13 @@
 import re
 import sqlite3
+import uuid
 from datetime import date, datetime, timedelta
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 
 from .database import get_db
+from .notifications import notify_new_appointment
+from . import supabase_store
 
 
 api = Blueprint("api", __name__, url_prefix="/api")
@@ -37,14 +40,28 @@ def availability():
     if not selected or mode not in ("presencial", "en_linea"):
         return error("Selecciona una fecha y modalidad válidas.")
 
-    rows = get_db().execute(
-        """
-        SELECT appointment_time FROM appointments
-        WHERE appointment_date = ? AND mode = ? AND status != 'cancelada'
-        """,
-        (selected.isoformat(), mode),
-    ).fetchall()
-    booked = {row["appointment_time"] for row in rows}
+    if supabase_store.should_use_supabase():
+        if not supabase_store.is_configured():
+            return error("La agenda en línea aún no está configurada.", 503)
+        try:
+            booked = supabase_store.get_booked_slots(
+                selected.isoformat(),
+                mode,
+            )
+        except supabase_store.SupabaseStoreError:
+            return error(
+                "No pudimos consultar los horarios. Intenta nuevamente.",
+                503,
+            )
+    else:
+        rows = get_db().execute(
+            """
+            SELECT appointment_time FROM appointments
+            WHERE appointment_date = ? AND mode = ? AND status != 'cancelada'
+            """,
+            (selected.isoformat(), mode),
+        ).fetchall()
+        booked = {row["appointment_time"] for row in rows}
     return jsonify(
         {
             "ok": True,
@@ -90,23 +107,64 @@ def create_appointment():
     if fields:
         return error("Revisa los campos indicados.", fields=fields)
 
-    try:
-        cursor = get_db().execute(
-            """
-            INSERT INTO appointments
-              (name, phone, email, mode, appointment_date, appointment_time, notes)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (name, phone, email or None, mode, selected.isoformat(), time, notes or None),
-        )
-        get_db().commit()
-    except sqlite3.IntegrityError:
-        return error("Ese horario acaba de ocuparse. Elige otro disponible.", 409)
+    request_id = str(uuid.uuid4())
+    appointment = {
+        "request_id": request_id,
+        "name": name,
+        "phone": phone,
+        "email": email or None,
+        "mode": mode,
+        "appointment_date": selected.isoformat(),
+        "appointment_time": time,
+        "notes": notes or None,
+    }
+    if supabase_store.should_use_supabase():
+        if not supabase_store.is_configured():
+            return error("La agenda en línea aún no está configurada.", 503)
+        try:
+            appointment_id = supabase_store.create_appointment(appointment)
+        except supabase_store.SupabaseStoreError as exc:
+            if exc.is_conflict:
+                return error(
+                    "Ese horario acaba de ocuparse. Elige otro disponible.",
+                    409,
+                )
+            return error(
+                "No pudimos registrar la cita. Intenta nuevamente.",
+                503,
+            )
+    else:
+        try:
+            cursor = get_db().execute(
+                """
+                INSERT INTO appointments
+                  (name, phone, email, mode, appointment_date, appointment_time, notes)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    name,
+                    phone,
+                    email or None,
+                    mode,
+                    selected.isoformat(),
+                    time,
+                    notes or None,
+                ),
+            )
+            get_db().commit()
+            appointment_id = cursor.lastrowid
+        except sqlite3.IntegrityError:
+            return error(
+                "Ese horario acaba de ocuparse. Elige otro disponible.",
+                409,
+            )
 
+    notification_sent = notify_new_appointment(appointment)
     return jsonify(
         {
             "ok": True,
-            "appointment_id": cursor.lastrowid,
+            "appointment_id": appointment_id,
+            "notification_sent": notification_sent,
             "message": "Tu solicitud fue registrada. Te contactaremos para confirmarla.",
         }
     ), 201
@@ -146,4 +204,3 @@ def contact_message():
     return jsonify(
         {"ok": True, "message_id": cursor.lastrowid, "message": "Gracias. Tu mensaje fue recibido."}
     ), 201
-

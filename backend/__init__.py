@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from flask import Flask
 
 from . import database
@@ -11,6 +12,7 @@ from .pages import pages
 def create_app(test_config=None):
     project_root = Path(__file__).resolve().parent.parent
     frontend_root = project_root / "frontend"
+    load_dotenv(project_root / ".env")
 
     app = Flask(
         __name__,
@@ -31,6 +33,17 @@ def create_app(test_config=None):
             "DOCTORALIA_URL",
             "https://www.doctoralia.com.mx/perfil/mary-luna",
         ),
+        APPOINTMENT_STORAGE=os.getenv("APPOINTMENT_STORAGE", "auto"),
+        SUPABASE_URL=os.getenv("SUPABASE_URL")
+        or os.getenv("NEXT_PUBLIC_SUPABASE_URL", ""),
+        SUPABASE_PUBLISHABLE_KEY=os.getenv("SUPABASE_PUBLISHABLE_KEY")
+        or os.getenv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", ""),
+        RESEND_API_KEY=os.getenv("RESEND_API_KEY", ""),
+        RESEND_FROM=os.getenv(
+            "RESEND_FROM",
+            "Mary Luna Citas <citas@marylunapsicologa.com>",
+        ),
+        NOTIFICATION_EMAIL=os.getenv("NOTIFICATION_EMAIL", ""),
     )
     if test_config:
         app.config.update(test_config)

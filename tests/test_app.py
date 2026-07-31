@@ -7,7 +7,15 @@ from backend import create_app
 
 @pytest.fixture()
 def app(tmp_path):
-    return create_app({"TESTING": True, "DATABASE": str(tmp_path / "test.sqlite3")})
+    return create_app(
+        {
+            "TESTING": True,
+            "DATABASE": str(tmp_path / "test.sqlite3"),
+            "APPOINTMENT_STORAGE": "sqlite",
+            "RESEND_API_KEY": "",
+            "NOTIFICATION_EMAIL": "",
+        }
+    )
 
 
 @pytest.fixture()
@@ -73,6 +81,7 @@ def test_availability_and_booking_conflict(client):
     created = client.post("/api/appointments", json=payload)
     assert created.status_code == 201
     assert created.get_json()["appointment_id"] > 0
+    assert created.get_json()["notification_sent"] is False
 
     conflict = client.post("/api/appointments", json=payload)
     assert conflict.status_code == 409
