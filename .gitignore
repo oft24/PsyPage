@@ -1,6 +1,52 @@
+# Variables de entorno y secretos locales
+.env
+.env.*
+!.env.example
+*.secret
+secrets.*
+
+# Credenciales, certificados y llaves privadas
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+credentials*.json
+service-account*.json
+
+# Entornos virtuales y artefactos de Python
 .venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
-instance/*.sqlite3
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
+# Datos locales (pueden contener información personal)
+instance/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs, respaldos y archivos temporales
+*.log
+*.bak
+*.backup
+*.tmp
+*.swp
+
+# Configuración local de editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
