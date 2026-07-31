@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ "Aviso de privacidad" if kind == "privacy" else "Términos de servicio" }} | Mary Luna{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container section-heading"><span class="pill">Información legal</span><h1>{{ "Aviso de privacidad" if kind == "privacy" else "Términos de servicio" }}</h1></div></section>
+<section class="section"><article class="container legal-copy">
+{% if kind == "privacy" %}
+<h2>Responsable del tratamiento</h2><p>Mary Luna es responsable del tratamiento de los datos proporcionados mediante este sitio.</p><h2>Datos y finalidades</h2><p>Los datos de contacto y la información incluida en solicitudes se utilizan únicamente para responder mensajes, coordinar citas y dar seguimiento administrativo.</p><h2>Conservación y derechos</h2><p>Puedes solicitar acceso, rectificación o eliminación de tus datos escribiendo a <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+{% else %}
+<h2>Uso del sitio</h2><p>La información publicada tiene fines informativos y no constituye diagnóstico, tratamiento ni atención de emergencia.</p><h2>Solicitudes de cita</h2><p>El envío de una solicitud no confirma automáticamente la consulta. La cita queda confirmada cuando recibes contacto directo del consultorio.</p><h2>Emergencias</h2><p>Este sitio no brinda atención de urgencia. Ante una situación de riesgo, comunícate con los servicios de emergencia de tu localidad.</p>
+{% endif %}
+</article></section>
+{% endblock %}
+

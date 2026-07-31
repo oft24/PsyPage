@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "partials/cards.html" import service_card %}
+{% block title %}Servicios | Mary Luna{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container section-heading"><span class="pill">Servicios</span><h1>Atención diseñada alrededor de tus necesidades</h1><p>Metas claras, herramientas prácticas y un proceso que respeta tu ritmo.</p></div></section>
+<section class="section section-tint"><div class="container card-grid">
+{{ service_card("♙", "Psicoterapia individual", "Un espacio para comprender conflictos internos y construir recursos emocionales.") }}
+{{ service_card("≋", "Ansiedad", "Estrategias para regular el sistema nervioso y recuperar sensación de seguridad.") }}
+{{ service_card("☁", "Depresión", "Acompañamiento empático para recuperar motivación, sentido y proyectos.") }}
+{{ service_card("✺", "Manejo del estrés", "Recursos de afrontamiento para exigencias laborales, familiares o académicas.") }}
+{{ service_card("✣", "Autoestima", "Trabajo con autovaloración, límites y una relación más compasiva contigo.") }}
+{{ service_card("◉", "Hipnosis clínica", "Recurso clínico complementario para facilitar cambios y aliviar síntomas.") }}
+</div></section>
+{% include "partials/cta.html" %}
+{% endblock %}
+

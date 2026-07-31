@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6f347e">
+    <meta name="description" content="{% block description %}Psicoterapia breve e hipnosis clínica con atención profesional, humana y confidencial.{% endblock %}">
+    <meta property="og:title" content="Mary Luna | Psicoterapia e Hipnosis">
+    <meta property="og:description" content="Un espacio seguro para cuidar tu bienestar emocional.">
+    <meta property="og:image" content="{{ url_for('static', filename='img/og-mary-luna.png', _external=True) }}">
+    <title>{% block title %}Mary Luna | Psicoterapia e Hipnosis{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body data-page="{{ active }}">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="{{ url_for('pages.home') }}" aria-label="Mary Luna, inicio">
+          <span class="brand-mark" aria-hidden="true">Ψ</span>
+          <span><strong>Mary Luna</strong><small>PSICOTERAPIA E HIPNOSIS</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b class="sr-only">Abrir menú</b></button>
+        <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+          <a class="{{ 'active' if active == 'home' }}" href="{{ url_for('pages.home') }}">Inicio</a>
+          <a class="{{ 'active' if active == 'about' }}" href="{{ url_for('pages.about') }}">Sobre mí</a>
+          <a class="{{ 'active' if active == 'services' }}" href="{{ url_for('pages.services') }}">Servicios</a>
+          <a class="{{ 'active' if active == 'approach' }}" href="{{ url_for('pages.approach') }}">Enfoque</a>
+          <a class="{{ 'active' if active == 'faq' }}" href="{{ url_for('pages.faq') }}">Preguntas frecuentes</a>
+          <a class="{{ 'active' if active == 'contact' }}" href="{{ url_for('pages.contact') }}">Contacto</a>
+          <a class="button button-primary nav-cta" href="{{ url_for('pages.booking') }}">Agendar una cita</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">{% block content %}{% endblock %}</main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="{{ url_for('pages.home') }}"><span class="brand-mark">Ψ</span><strong>Mary Luna</strong></a>
+          <p>Consultorio de Psicoterapia Breve e Hipnosis Clínica. Un espacio profesional orientado al bienestar emocional en Guadalupe, Nuevo León.</p>
+        </div>
+        <div><h3>Navegación</h3><a href="{{ url_for('pages.home') }}">Inicio</a><a href="{{ url_for('pages.about') }}">Sobre mí</a><a href="{{ url_for('pages.services') }}">Servicios</a><a href="{{ url_for('pages.approach') }}">Enfoque</a><a href="{{ url_for('pages.faq') }}">Preguntas frecuentes</a></div>
+        <div><h3>Contacto</h3><p>La Purísima, Guadalupe, N.L.</p><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><a class="footer-doctoralia" href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Perfil en Doctoralia ↗</a></div>
+      </div>
+      <div class="container footer-legal">
+        <p>La información de este sitio es informativa y no sustituye una evaluación profesional. En una emergencia, comunícate con los servicios de tu localidad.</p>
+        <div><span>© {{ site.year }} Mary Luna Psicóloga.</span><a href="{{ url_for('pages.privacy') }}">Aviso de privacidad</a><a href="{{ url_for('pages.terms') }}">Términos de servicio</a></div>
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

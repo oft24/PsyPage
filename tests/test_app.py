@@ -1,0 +1,97 @@
+from datetime import date, timedelta
+
+import pytest
+
+from backend import create_app
+
+
+@pytest.fixture()
+def app(tmp_path):
+    return create_app({"TESTING": True, "DATABASE": str(tmp_path / "test.sqlite3")})
+
+
+@pytest.fixture()
+def client(app):
+    return app.test_client()
+
+
+def next_weekday():
+    candidate = date.today() + timedelta(days=1)
+    while candidate.weekday() == 6:
+        candidate += timedelta(days=1)
+    return candidate.isoformat()
+
+
+def test_public_pages_load(client):
+    paths = (
+        "/",
+        "/sobre-mi",
+        "/servicios",
+        "/enfoque",
+        "/preguntas-frecuentes",
+        "/contacto",
+        "/agendar",
+        "/aviso-de-privacidad",
+        "/terminos-de-servicio",
+    )
+    for path in paths:
+        assert client.get(path).status_code == 200
+
+
+def test_profile_photo_and_doctoralia_link(client):
+    home = client.get("/").get_data(as_text=True)
+    booking = client.get("/agendar").get_data(as_text=True)
+    assert "/static/img/mary-luna.png" in home
+    assert "https://www.doctoralia.com.mx/perfil/mary-luna" in booking
+    assert 'rel="noopener noreferrer"' in booking
+
+
+def test_verified_testimonials_are_rendered(client):
+    home = client.get("/").get_data(as_text=True)
+    assert "Me sentí muy cómodo en la primera cita" in home
+    assert "Una persona muy profesional, amable y capacitada" in home
+    assert "Me gustó mucho la atención brindada" in home
+    assert "Consultar todas las opiniones en Doctoralia" in home
+
+
+def test_availability_and_booking_conflict(client):
+    appointment_date = next_weekday()
+    availability = client.get(f"/api/availability?date={appointment_date}&mode=presencial")
+    assert availability.status_code == 200
+    assert len(availability.get_json()["slots"]) == 5
+
+    payload = {
+        "name": "Persona de Prueba",
+        "phone": "8112345678",
+        "email": "persona@example.com",
+        "mode": "presencial",
+        "date": appointment_date,
+        "time": "11:00",
+        "notes": "Primera consulta",
+        "consent": True,
+    }
+    created = client.post("/api/appointments", json=payload)
+    assert created.status_code == 201
+    assert created.get_json()["appointment_id"] > 0
+
+    conflict = client.post("/api/appointments", json=payload)
+    assert conflict.status_code == 409
+
+
+def test_booking_rejects_invalid_fields(client):
+    response = client.post("/api/appointments", json={"name": "x"})
+    assert response.status_code == 400
+    assert "phone" in response.get_json()["fields"]
+
+
+def test_contact_message_is_saved(client):
+    response = client.post(
+        "/api/contact",
+        json={
+            "name": "Persona de Prueba",
+            "email": "persona@example.com",
+            "phone": "",
+            "message": "Quisiera recibir información sobre una consulta.",
+        },
+    )
+    assert response.status_code == 201

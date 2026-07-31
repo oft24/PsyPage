@@ -1,0 +1,13 @@
+{% macro service_card(icon, title, text) %}
+<article class="info-card">
+  <span class="icon-box" aria-hidden="true">{{ icon }}</span>
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+  <a href="{{ url_for('pages.services') }}">Conocer más <span aria-hidden="true">→</span></a>
+</article>
+{% endmacro %}
+
+{% macro benefit(icon, title, text) %}
+<article class="benefit-card"><span class="icon-box" aria-hidden="true">{{ icon }}</span><h3>{{ title }}</h3><p>{{ text }}</p></article>
+{% endmacro %}
+

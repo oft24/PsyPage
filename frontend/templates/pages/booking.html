@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Agendar consulta | Mary Luna{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container section-heading"><span class="pill">Agenda en tiempo real</span><h1>Reserva tu primera sesión con facilidad</h1><p>Selecciona tu modalidad, fecha y el horario que mejor se acomode a tus actividades.</p></div></section>
+<section class="section section-tint booking-page">
+  <div class="container booking-shell" id="booking-app">
+    <form id="booking-form" novalidate>
+      <div class="booking-details">
+        <h2>Detalles de la sesión</h2>
+        <p>Completa tus datos para solicitar la consulta.</p>
+        <fieldset><legend>Modalidad de atención</legend><div class="choice-row"><label><input type="radio" name="mode" value="presencial" checked><span>⌾ Presencial</span></label><label><input type="radio" name="mode" value="en_linea"><span>▣ En línea</span></label></div></fieldset>
+        <div class="form-grid"><label>Nombre completo<input name="name" autocomplete="name" required></label><label>Teléfono<input name="phone" type="tel" autocomplete="tel" required></label><label class="span-2">Correo electrónico (opcional)<input name="email" type="email" autocomplete="email"></label><label class="honeypot" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <dl class="session-facts"><div><dt>Duración</dt><dd>50–60 minutos</dd></div><div><dt>Inversión</dt><dd>{{ site.price }}</dd></div></dl>
+      </div>
+      <div class="booking-calendar">
+        <h2>Elige fecha y horario</h2>
+        <label class="date-field">Fecha<input id="booking-date" name="date" type="date" required></label>
+        <fieldset><legend>Horarios disponibles</legend><div class="slot-grid" id="slot-grid"><p class="muted">Selecciona una fecha para consultar horarios.</p></div></fieldset>
+        <label>Nota para la consulta (opcional)<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+        <label class="consent"><input name="consent" type="checkbox" required> <span>Acepto que mis datos se usen para gestionar esta solicitud.</span></label>
+        <button class="button button-primary button-wide" type="submit">Confirmar solicitud de cita</button>
+        <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+  <div class="container doctoralia-banner">
+    <span class="doctoralia-mark" aria-hidden="true">D</span>
+    <div>
+      <h2>También puedes consultar mi perfil en Doctoralia</h2>
+      <p>Revisa información profesional y opciones de contacto directamente en la plataforma.</p>
+    </div>
+    <a class="button button-doctoralia" href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">
+      Ver perfil en Doctoralia <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/booking.js') }}" defer></script>{% endblock %}

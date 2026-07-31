@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Contacto | Mary Luna{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container section-heading"><span class="pill">Contacto</span><h1>Hablemos de tu bienestar</h1><p>Ubicación estratégica y múltiples vías de comunicación para tu comodidad.</p></div></section>
+<section class="section section-tint">
+  <div class="container contact-layout">
+    <div class="contact-info">
+      <dl><div><dt>Teléfono</dt><dd><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a></dd></div><div><dt>Correo electrónico</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div><div><dt>Ubicación</dt><dd>La Purísima, Guadalupe, Nuevo León</dd></div><div><dt>Horarios</dt><dd>Lunes a viernes: 9:00–19:00 · Sábados: 9:00–14:00</dd></div></dl>
+      <div class="button-row"><a class="button button-outline" href="tel:{{ site.phone|replace(' ', '') }}">Llamar</a>{% if site.whatsapp %}<a class="button button-outline" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>{% endif %}<a class="button button-outline" href="{{ site.maps_url }}" target="_blank" rel="noreferrer">Abrir mapa</a></div>
+    </div>
+    <form class="contact-form" id="contact-form" novalidate>
+      <h2>Envíame un mensaje</h2>
+      <div class="form-grid"><label>Nombre<input name="name" required></label><label>Teléfono<input name="phone" type="tel"></label><label class="span-2">Correo<input name="email" type="email"></label><label class="span-2">¿Cómo puedo ayudarte?<textarea name="message" rows="5" maxlength="1000" required></textarea></label><label class="honeypot">Sitio web<input name="website" tabindex="-1"></label></div>
+      <button class="button button-primary" type="submit">Enviar mensaje</button><p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+

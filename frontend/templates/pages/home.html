@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "partials/cards.html" import service_card, benefit %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill">✿ Consulta profesional certificada</span>
+      <h1>Un espacio profesional y seguro para cuidar tu bienestar emocional.</h1>
+      <p>Psicoterapia breve e hipnosis clínica con atención personalizada, confidencial y adaptada a tus necesidades. Consultas presenciales en Guadalupe, Nuevo León, y sesiones en línea para todo México.</p>
+      <div class="button-row"><a class="button button-primary" href="{{ url_for('pages.booking') }}">Agendar una cita</a><a class="button button-outline" href="{{ url_for('pages.approach') }}">Conocer mi enfoque</a></div>
+      <small>¿Prefieres resolver dudas? <a href="{{ url_for('pages.contact') }}">Escríbeme directamente</a></small>
+    </div>
+    <img class="hero-image" src="{{ url_for('static', filename='img/consultorio.png') }}" alt="Consultorio cálido y luminoso con dos sillones">
+  </div>
+  <div class="container trust-strip" aria-label="Principios de atención">
+    <span><i aria-hidden="true">▣</i><b>Atención confidencial</b></span>
+    <span><i aria-hidden="true">⌾</i><b>Consulta presencial y en línea</b></span>
+    <span><i aria-hidden="true">♙</i><b>Acompañamiento personalizado</b></span>
+    <span><i aria-hidden="true">♙</i><b>Ética profesional</b></span>
+  </div>
+</section>
+
+<section class="assurance-section" aria-labelledby="assurance-title">
+  <h2 class="sr-only" id="assurance-title">Características de nuestra atención</h2>
+  <div class="container assurance-grid">
+    <article class="assurance-card">
+      <span class="assurance-icon" aria-hidden="true">♢</span>
+      <div><h3>Confidencialidad</h3><p>Absoluto resguardo de tu privacidad y datos.</p></div>
+    </article>
+    <article class="assurance-card">
+      <span class="assurance-icon" aria-hidden="true">♡</span>
+      <div><h3>Atención personalizada</h3><p>Tratamientos diseñados según tu ritmo único.</p></div>
+    </article>
+    <article class="assurance-card">
+      <span class="assurance-icon" aria-hidden="true">▣</span>
+      <div><h3>Modalidad en línea</h3><p>Sesiones cómodas y seguras estés donde estés.</p></div>
+    </article>
+    <article class="assurance-card">
+      <span class="assurance-icon" aria-hidden="true">▦</span>
+      <div><h3>Modalidad presencial</h3><p>Consultorio privado con ambiente tranquilo.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-preview">
+    <div class="portrait-wrap"><img src="{{ url_for('static', filename='img/mary-luna.png') }}" alt="Retrato de la psicóloga Mary Luna"></div>
+    <div><span class="pill">Sobre mí</span><h2>Hola, soy la Psic. Mary Luna</h2><p>Creo firmemente que la terapia no solo sirve para resolver crisis, sino también como catalizador de autoconocimiento y crecimiento continuo. Te acompaño en un proceso respetando tus tiempos, sin juicios y basándome en estrategias clínicas con respaldo científico.</p><ul class="check-list"><li>Licenciatura en Psicología Clínica</li><li>Maestría en Terapia Cognitivo Conductual</li><li>Especialización en Psicoterapia de Pareja y Familia</li><li>Formación clínica y actualización constante</li></ul><a class="button button-outline" href="{{ url_for('pages.about') }}">Conoce más sobre mi trayectoria</a></div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <header class="section-heading"><span class="pill">Servicios</span><h2>Apoyo profesional adaptado a diferentes necesidades emocionales</h2><p>Un enfoque integrativo enfocado en metas realizables en el menor tiempo posible.</p></header>
+    <div class="card-grid">
+      {{ service_card("♙", "Psicoterapia individual", "Atención personalizada para resolver conflictos internos, crecimiento y sanación emocional.") }}
+      {{ service_card("≋", "Ansiedad", "Herramientas eficaces para regular el sistema nervioso y disminuir la tensión diaria.") }}
+      {{ service_card("☁", "Depresión", "Acompañamiento empático para recuperar el entusiasmo y reestructurar proyectos de vida.") }}
+      {{ service_card("✺", "Manejo del estrés", "Técnicas de afrontamiento para sobrellevar la carga laboral, familiar o académica.") }}
+      {{ service_card("✣", "Autoestima", "Fortalecimiento de la autovaloración, el autorespeto y el establecimiento de límites.") }}
+      {{ service_card("◉", "Hipnosis clínica", "Acceso a recursos inconscientes para facilitar cambios conductuales y alivio del dolor.") }}
+    </div>
+  </div>
+</section>
+
+<section class="section process-section">
+  <div class="container">
+    <header class="section-heading"><span class="pill">Enfoque</span><h2>Un proceso claro, humano y personalizado</h2><p>Construimos una relación terapéutica sólida para avanzar paso a paso.</p></header>
+    <ol class="process"><li><b>Primer contacto</b><p>Agenda tu cita mediante nuestro portal o envía un mensaje.</p></li><li><b>Primera consulta</b><p>Evaluamos tu situación y establecemos objetivos claros.</p></li><li><b>Plan de acompañamiento</b><p>Diseñamos un plan terapéutico según tus metas.</p></li><li><b>Seguimiento</b><p>Analizamos tu avance y reforzamos herramientas.</p></li></ol>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <header class="section-heading"><span class="pill">Beneficios</span><h2>¿Por qué iniciar tu proceso en nuestro consultorio?</h2><p>Un modelo terapéutico con enfoque humano, avalado por experiencia y calidez.</p></header>
+    <div class="card-grid benefits">
+      {{ benefit("♢", "Atención confidencial", "Protegemos tu historia bajo altos estándares éticos.") }}
+      {{ benefit("♡", "Espacio sin juicios", "Un lugar seguro donde puedes expresarte libremente.") }}
+      {{ benefit("♧", "Acompañamiento personalizado", "Cada sesión se adapta a tus necesidades y ritmo.") }}
+      {{ benefit("♙", "Ética profesional", "Práctica respaldada por formación y rigor profesional.") }}
+      {{ benefit("⌾", "Presencial y en línea", "Flexibilidad para mantener la continuidad de tu proceso.") }}
+      {{ benefit("□", "Comunicación clara", "Explicaciones transparentes sobre cada técnica y avance.") }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-heading"><span class="pill">Modalidades</span><h2>Opciones diseñadas para adaptarse a tu ritmo de vida</h2><p>Ya sea cara a cara o de forma remota, la calidad de la terapia se mantiene íntegra.</p></header>
+    <div class="mode-grid">
+      <article class="mode-card"><h3>⌾ Consulta presencial</h3><p>Visítanos en un consultorio especialmente acondicionado para garantizar tranquilidad, silencio y confidencialidad.</p><strong>La Purísima, Guadalupe, Nuevo León.</strong><div class="mini-map" aria-label="Mapa ilustrativo de la zona"><span>+</span></div><a class="button button-outline" href="{{ site.maps_url }}" target="_blank" rel="noreferrer">Ver ubicación en Google Maps</a></article>
+      <article class="mode-card"><h3>▣ Consulta en línea</h3><p>Obtén apoyo profesional desde la comodidad de tu hogar, oficina o espacio preferido. Usamos plataformas encriptadas para asegurar tu privacidad.</p><h4>Beneficios clave</h4><ul class="check-list"><li>Sin traslados ni pérdidas de tiempo</li><li>Mayor flexibilidad horaria</li><li>Atención para todo México</li><li>Misma calidez y rigor científico</li></ul><a class="button button-primary" href="{{ url_for('pages.booking', mode='en_linea') }}">Solicitar consulta en línea</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <header class="section-heading"><span class="pill">Testimonios</span><h2>Lo que dicen quienes han confiado en mi acompañamiento</h2><p>Extractos de opiniones públicas verificadas en Doctoralia.</p></header>
+    <div class="testimonials">
+      <blockquote>
+        <span>“</span><b aria-label="5 de 5 estrellas">★★★★★</b>
+        <p>Me sentí muy cómodo en la primera cita. La doctora es muy agradable, explica detalladamente cómo trabajaremos y hay un ambiente de confianza y tranquilidad.</p>
+        <footer><strong>Milton G.</strong><small>Cita verificada · Enero de 2025</small></footer>
+      </blockquote>
+      <blockquote>
+        <span>“</span><b aria-label="5 de 5 estrellas">★★★★★</b>
+        <p>Una persona muy profesional, amable y capacitada, con mucha dedicación y paciencia. Su explicación de los temas relacionados con la terapia fue certera y amena.</p>
+        <footer><strong>German</strong><small>Cita verificada · Junio de 2024</small></footer>
+      </blockquote>
+      <blockquote>
+        <span>“</span><b aria-label="5 de 5 estrellas">★★★★★</b>
+        <p>Me gustó mucho la atención brindada y la explicación de cómo funcionan las siguientes sesiones. Definitivamente seguiría trabajando con ella.</p>
+        <footer><strong>Eduarso I.</strong><small>Cita verificada · Marzo de 2024</small></footer>
+      </blockquote>
+    </div>
+    <p class="testimonials-source"><a href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Consultar todas las opiniones en Doctoralia <span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}
