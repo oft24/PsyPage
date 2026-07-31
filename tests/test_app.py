@@ -62,6 +62,21 @@ def test_verified_testimonials_are_rendered(client):
     assert "Consultar todas las opiniones en Doctoralia" in home
 
 
+def test_professional_profile_and_service_summaries_are_rendered(client):
+    home = client.get("/").get_data(as_text=True)
+    about = client.get("/sobre-mi").get_data(as_text=True)
+    services = client.get("/servicios").get_data(as_text=True)
+
+    assert "Cédula profesional 11986633" in home
+    assert "Maestría en Terapia Cognitivo Conductual" not in home
+    assert "Cédula profesional: 11986633" in about
+    assert 'href="/servicios#depresion"' in home
+    assert 'id="depresion"' in services
+    assert "Codependencia y dificultades relacionales" in services
+    assert "Psicoterapia afirmativa LGBT+" in services
+    assert "no sustituye una evaluación profesional" in services
+
+
 def test_availability_and_booking_conflict(client):
     appointment_date = next_weekday()
     availability = client.get(f"/api/availability?date={appointment_date}&mode=presencial")

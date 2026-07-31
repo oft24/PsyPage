@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#6f347e">
-    <meta name="description" content="{% block description %}Psicoterapia breve e hipnosis clínica con atención profesional, humana y confidencial.{% endblock %}">
-    <meta property="og:title" content="Mary Luna | Psicoterapia e Hipnosis">
-    <meta property="og:description" content="Un espacio seguro para cuidar tu bienestar emocional.">
+    <meta name="description" content="{% block description %}Terapia de pareja y psicoterapia individual con la Lic. Mary Luna en Guadalupe, Nuevo León, y en línea.{% endblock %}">
+    <meta property="og:title" content="Lic. Mary Luna | Psicóloga">
+    <meta property="og:description" content="Terapia de pareja, TCC y terapia breve centrada en soluciones.">
     <meta property="og:image" content="{{ url_for('static', filename='img/og-mary-luna.png', _external=True) }}">
-    <title>{% block title %}Mary Luna | Psicoterapia e Hipnosis{% endblock %}</title>
+    <title>{% block title %}Lic. Mary Luna | Psicóloga{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -42,10 +42,10 @@
       <div class="container footer-grid">
         <div class="footer-brand">
           <a class="brand" href="{{ url_for('pages.home') }}"><span class="brand-mark">Ψ</span><strong>Mary Luna</strong></a>
-          <p>Consultorio de Psicoterapia Breve e Hipnosis Clínica. Un espacio profesional orientado al bienestar emocional en Guadalupe, Nuevo León.</p>
+          <p>Terapia de pareja y psicoterapia individual con enfoque cognitivo conductual, presencial en Guadalupe, Nuevo León, y en línea.</p>
         </div>
         <div><h3>Navegación</h3><a href="{{ url_for('pages.home') }}">Inicio</a><a href="{{ url_for('pages.about') }}">Sobre mí</a><a href="{{ url_for('pages.services') }}">Servicios</a><a href="{{ url_for('pages.approach') }}">Enfoque</a><a href="{{ url_for('pages.faq') }}">Preguntas frecuentes</a></div>
-        <div><h3>Contacto</h3><p>La Purísima, Guadalupe, N.L.</p><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><a class="footer-doctoralia" href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Perfil en Doctoralia ↗</a></div>
+        <div><h3>Contacto</h3><p>Santa Claudia 1339, La Purísima, Guadalupe, N.L. 67123</p><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><a class="footer-doctoralia" href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Perfil en Doctoralia ↗</a></div>
       </div>
       <div class="container footer-legal">
         <p>La información de este sitio es informativa y no sustituye una evaluación profesional. En una emergencia, comunícate con los servicios de tu localidad.</p>

@@ -4,9 +4,9 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="pill">✿ Consulta profesional certificada</span>
+      <span class="pill">Psicóloga · Cédula profesional 11986633</span>
       <h1>Un espacio profesional y seguro para cuidar tu bienestar emocional.</h1>
-      <p>Psicoterapia breve e hipnosis clínica con atención personalizada, confidencial y adaptada a tus necesidades. Consultas presenciales en Guadalupe, Nuevo León, y sesiones en línea para todo México.</p>
+      <p>Terapia de pareja y psicoterapia individual con enfoque cognitivo conductual y breve centrado en soluciones. Consultas presenciales en Guadalupe, Nuevo León, y sesiones en línea.</p>
       <div class="button-row"><a class="button button-primary" href="{{ url_for('pages.booking') }}">Agendar una cita</a><a class="button button-outline" href="{{ url_for('pages.approach') }}">Conocer mi enfoque</a></div>
       <small>¿Prefieres resolver dudas? <a href="{{ url_for('pages.contact') }}">Escríbeme directamente</a></small>
     </div>
@@ -45,7 +45,7 @@
 <section class="section">
   <div class="container about-preview">
     <div class="portrait-wrap"><img src="{{ url_for('static', filename='img/mary-luna.png') }}" alt="Retrato de la psicóloga Mary Luna"></div>
-    <div><span class="pill">Sobre mí</span><h2>Hola, soy la Psic. Mary Luna</h2><p>Creo firmemente que la terapia no solo sirve para resolver crisis, sino también como catalizador de autoconocimiento y crecimiento continuo. Te acompaño en un proceso respetando tus tiempos, sin juicios y basándome en estrategias clínicas con respaldo científico.</p><ul class="check-list"><li>Licenciatura en Psicología Clínica</li><li>Maestría en Terapia Cognitivo Conductual</li><li>Especialización en Psicoterapia de Pareja y Familia</li><li>Formación clínica y actualización constante</li></ul><a class="button button-outline" href="{{ url_for('pages.about') }}">Conoce más sobre mi trayectoria</a></div>
+    <div><span class="pill">Sobre mí</span><h2>Hola, soy la Lic. Mary Luna</h2><p>Me especializo en terapia de pareja y acompañamiento individual con Terapia Cognitivo Conductual. Trabajo con objetivos claros, escucha profesional y herramientas prácticas para ayudarte a comprender los conflictos y construir cambios aplicables a tu vida cotidiana.</p><ul class="check-list"><li>Licenciada en Psicología</li><li>Cédula profesional 11986633</li><li>Terapia Cognitivo Conductual</li><li>Terapia breve centrada en soluciones</li></ul><a class="button button-outline" href="{{ url_for('pages.about') }}">Conoce más sobre mi enfoque</a></div>
   </div>
 </section>
 
@@ -53,12 +53,12 @@
   <div class="container">
     <header class="section-heading"><span class="pill">Servicios</span><h2>Apoyo profesional adaptado a diferentes necesidades emocionales</h2><p>Un enfoque integrativo enfocado en metas realizables en el menor tiempo posible.</p></header>
     <div class="card-grid">
-      {{ service_card("♙", "Psicoterapia individual", "Atención personalizada para resolver conflictos internos, crecimiento y sanación emocional.") }}
-      {{ service_card("≋", "Ansiedad", "Herramientas eficaces para regular el sistema nervioso y disminuir la tensión diaria.") }}
-      {{ service_card("☁", "Depresión", "Acompañamiento empático para recuperar el entusiasmo y reestructurar proyectos de vida.") }}
-      {{ service_card("✺", "Manejo del estrés", "Técnicas de afrontamiento para sobrellevar la carga laboral, familiar o académica.") }}
-      {{ service_card("✣", "Autoestima", "Fortalecimiento de la autovaloración, el autorespeto y el establecimiento de límites.") }}
-      {{ service_card("◉", "Hipnosis clínica", "Acceso a recursos inconscientes para facilitar cambios conductuales y alivio del dolor.") }}
+      {{ service_card("♡", "Terapia de pareja", "Comunicación, manejo de conflictos y reconstrucción de la confianza.", "terapia-pareja") }}
+      {{ service_card("♙", "Psicoterapia individual", "Acompañamiento con TCC y terapia breve centrada en soluciones.", "psicoterapia-individual") }}
+      {{ service_card("≋", "Ansiedad", "Herramientas para reconocer pensamientos, emociones y respuestas de ansiedad.", "ansiedad") }}
+      {{ service_card("☁", "Depresión", "Proceso terapéutico para comprender síntomas y recuperar actividades significativas.", "depresion") }}
+      {{ service_card("✺", "Estrés", "Estrategias de afrontamiento, autocuidado y organización de demandas.", "estres") }}
+      {{ service_card("◉", "Hipnosis", "Recurso complementario dentro de un plan terapéutico individualizado.", "hipnosis") }}
     </div>
   </div>
 </section>

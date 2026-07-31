@@ -5,7 +5,7 @@
 <section class="section section-tint">
   <div class="container contact-layout">
     <div class="contact-info">
-      <dl><div><dt>Teléfono</dt><dd><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a></dd></div><div><dt>Correo electrónico</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div><div><dt>Ubicación</dt><dd>La Purísima, Guadalupe, Nuevo León</dd></div><div><dt>Horarios</dt><dd>Lunes a viernes: 9:00–19:00 · Sábados: 9:00–14:00</dd></div></dl>
+      <dl><div><dt>Teléfono</dt><dd><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a></dd></div><div><dt>Correo electrónico</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div><div><dt>Consultorio</dt><dd>Clínica de Pareja y Psicología<br>Santa Claudia 1339, La Purísima, Guadalupe, N.L. 67123</dd></div><div><dt>Modalidades</dt><dd>Consulta presencial y videoconsulta</dd></div></dl>
       <div class="button-row"><a class="button button-outline" href="tel:{{ site.phone|replace(' ', '') }}">Llamar</a>{% if site.whatsapp %}<a class="button button-outline" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>{% endif %}<a class="button button-outline" href="{{ site.maps_url }}" target="_blank" rel="noreferrer">Abrir mapa</a></div>
     </div>
     <form class="contact-form" id="contact-form" novalidate>
@@ -16,4 +16,3 @@
   </div>
 </section>
 {% endblock %}
-

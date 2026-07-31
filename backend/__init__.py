@@ -27,8 +27,14 @@ def create_app(test_config=None):
         WHATSAPP_NUMBER=os.getenv("WHATSAPP_NUMBER", ""),
         CONTACT_PHONE=os.getenv("CONTACT_PHONE", "81 1962 5639"),
         CONTACT_EMAIL=os.getenv("CONTACT_EMAIL", "maryreyesv@gmail.com"),
-        SESSION_PRICE=os.getenv("SESSION_PRICE", "Precio por confirmar"),
-        GOOGLE_MAPS_URL=os.getenv("GOOGLE_MAPS_URL", "https://maps.google.com/?q=La+Purísima,+Guadalupe,+Nuevo+León"),
+        SESSION_PRICE=os.getenv(
+            "SESSION_PRICE",
+            "Desde $800 MXN · Pareja $1,000 MXN",
+        ),
+        GOOGLE_MAPS_URL=os.getenv(
+            "GOOGLE_MAPS_URL",
+            "https://maps.google.com/?q=Santa+Claudia+1339,+La+Purisima,+Guadalupe,+Nuevo+Leon+67123",
+        ),
         DOCTORALIA_URL=os.getenv(
             "DOCTORALIA_URL",
             "https://www.doctoralia.com.mx/perfil/mary-luna",
