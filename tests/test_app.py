@@ -50,6 +50,7 @@ def test_profile_photo_and_doctoralia_link(client):
     home = client.get("/").get_data(as_text=True)
     booking = client.get("/agendar").get_data(as_text=True)
     assert "/static/img/mary-luna.png" in home
+    assert "/static/img/consultorio-mary-luna.png" in home
     assert "https://www.doctoralia.com.mx/perfil/mary-luna" in booking
     assert 'rel="noopener noreferrer"' in booking
 
