@@ -10,7 +10,9 @@
       <div class="button-row"><a class="button button-primary" href="{{ url_for('pages.booking') }}">Agendar una cita</a><a class="button button-outline" href="{{ url_for('pages.approach') }}">Conocer mi enfoque</a></div>
       <small>¿Prefieres resolver dudas? <a href="{{ url_for('pages.contact') }}">Escríbeme directamente</a></small>
     </div>
-    <img class="hero-image" src="{{ url_for('static', filename='img/consultorio-mary-luna.png') }}" alt="Consultorio de la Lic. Mary Luna en Guadalupe, Nuevo León" width="1600" height="1200" fetchpriority="high">
+    <figure class="hero-media">
+      <img class="hero-image" src="{{ url_for('static', filename='img/consultorio-mary-luna.png') }}" alt="Consultorio de la Lic. Mary Luna en Guadalupe, Nuevo León" width="1600" height="1200" fetchpriority="high">
+    </figure>
   </div>
   <div class="container trust-strip" aria-label="Principios de atención">
     <span><i aria-hidden="true">▣</i><b>Atención confidencial</b></span>
