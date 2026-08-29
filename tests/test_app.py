@@ -90,6 +90,22 @@ def test_sticky_header_original_mark_and_clickable_service_cards(client):
     assert "Conocer más" not in home
 
 
+def test_booking_opens_whatsapp_with_prefilled_request(client):
+    booking = client.get("/agendar").get_data(as_text=True)
+
+    assert 'data-whatsapp-number="528119625639"' in booking
+    assert "Continuar en WhatsApp" in booking
+    assert "Podré revisar el mensaje antes de enviarlo" in booking
+
+    with open("frontend/static/js/booking.js", encoding="utf-8") as script_file:
+        booking_script = script_file.read()
+
+    assert "https://wa.me/" in booking_script
+    assert 'fetch("/api/appointments"' not in booking_script
+    assert "Modalidad:" in booking_script
+    assert "Horario:" in booking_script
+
+
 def test_availability_and_booking_conflict(client):
     appointment_date = next_weekday()
     availability = client.get(f"/api/availability?date={appointment_date}&mode=presencial")

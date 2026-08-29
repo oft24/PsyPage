@@ -1,24 +1,25 @@
 {% extends "base.html" %}
 {% block title %}Agendar consulta | Mary Luna{% endblock %}
 {% block content %}
-<section class="page-hero compact"><div class="container section-heading"><span class="pill">Agenda</span><h1>Solicita tu primera sesión con facilidad</h1><p>Selecciona tu modalidad, fecha y el horario que mejor se acomode a tus actividades.</p></div></section>
+<section class="page-hero compact"><div class="container section-heading"><span class="pill">Agenda</span><h1>Solicita tu primera sesión con facilidad</h1><p>Selecciona modalidad, fecha y horario. Prepararemos tu solicitud para enviarla por WhatsApp.</p></div></section>
 <section class="section section-tint booking-page">
   <div class="container booking-shell" id="booking-app">
-    <form id="booking-form" novalidate>
+    <form id="booking-form" data-whatsapp-number="{{ site.whatsapp }}" novalidate>
       <div class="booking-details">
         <h2>Detalles de la sesión</h2>
         <p>Completa tus datos para solicitar la consulta.</p>
         <fieldset><legend>Modalidad de atención</legend><div class="choice-row"><label><input type="radio" name="mode" value="presencial" checked><span>⌾ Presencial</span></label><label><input type="radio" name="mode" value="en_linea"><span>▣ En línea</span></label></div></fieldset>
-        <div class="form-grid"><label>Nombre completo<input name="name" autocomplete="name" required></label><label>Teléfono<input name="phone" type="tel" autocomplete="tel" required></label><label class="span-2">Correo electrónico (opcional)<input name="email" type="email" autocomplete="email"></label><label class="honeypot" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-grid"><label>Nombre completo<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>Teléfono<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()\-]{8,20}" maxlength="20" required></label><label class="span-2">Correo electrónico (opcional)<input name="email" type="email" autocomplete="email" maxlength="160"></label><label class="honeypot" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <dl class="session-facts"><div><dt>Duración</dt><dd>50–60 minutos</dd></div><div><dt>Inversión</dt><dd>{{ site.price }}</dd></div></dl>
       </div>
       <div class="booking-calendar">
         <h2>Elige fecha y horario</h2>
         <label class="date-field">Fecha<input id="booking-date" name="date" type="date" required></label>
-        <fieldset><legend>Horarios disponibles</legend><div class="slot-grid" id="slot-grid"><p class="muted">Selecciona una fecha para consultar horarios.</p></div></fieldset>
+        <fieldset><legend>Horarios para solicitar</legend><div class="slot-grid" id="slot-grid"><p class="muted">Selecciona una fecha para consultar horarios.</p></div></fieldset>
         <label>Nota para la consulta (opcional)<textarea name="notes" rows="3" maxlength="600"></textarea></label>
-        <label class="consent"><input name="consent" type="checkbox" required> <span>Acepto que mis datos se usen para gestionar esta solicitud.</span></label>
-        <button class="button button-primary button-wide" type="submit">Confirmar solicitud de cita</button>
+        <label class="consent"><input name="consent" type="checkbox" required> <span>Acepto abrir WhatsApp con estos datos. Podré revisar el mensaje antes de enviarlo.</span></label>
+        <button class="button button-primary button-wide" type="submit">Continuar en WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="booking-disclaimer">El horario queda sujeto a confirmación. La página no enviará el mensaje por ti.</p>
         <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
       </div>
     </form>

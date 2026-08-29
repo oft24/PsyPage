@@ -510,6 +510,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--forest); outline
 .session-facts dd { margin: 3px 0; color: var(--forest-deep); font-weight: 750; }
 .consent { display: flex; align-items: start; margin: 16px 0; }
 .consent input { width: auto; margin: 5px 9px 0 0; }
+.booking-disclaimer { margin: 12px 0 0; color: var(--muted); font-size: .84rem; text-align: center; }
 .form-status { min-height: 24px; text-align: center; }
 .success { color: var(--success) !important; }
 .error { color: var(--danger) !important; }

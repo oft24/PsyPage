@@ -29,7 +29,7 @@ def create_app(test_config=None):
     app.config.from_mapping(
         DATABASE=str(instance_root / "mary_luna.sqlite3"),
         MAX_CONTENT_LENGTH=32 * 1024,
-        WHATSAPP_NUMBER=os.getenv("WHATSAPP_NUMBER", ""),
+        WHATSAPP_NUMBER=os.getenv("WHATSAPP_NUMBER", "528119625639"),
         CONTACT_PHONE=os.getenv("CONTACT_PHONE", "81 1962 5639"),
         CONTACT_EMAIL=os.getenv("CONTACT_EMAIL", "maryreyesv@gmail.com"),
         SESSION_PRICE=os.getenv(
