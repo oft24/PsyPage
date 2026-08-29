@@ -50,3 +50,6 @@ instance/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Vinculación y artefactos locales de Vercel
+.vercel/

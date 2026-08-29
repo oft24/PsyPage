@@ -12,6 +12,11 @@ from .pages import pages
 def create_app(test_config=None):
     project_root = Path(__file__).resolve().parent.parent
     frontend_root = project_root / "frontend"
+    instance_root = (
+        Path(os.getenv("TMPDIR", "/tmp")) / "mary-luna"
+        if os.getenv("VERCEL")
+        else project_root / "instance"
+    )
     load_dotenv(project_root / ".env")
 
     app = Flask(
@@ -19,10 +24,10 @@ def create_app(test_config=None):
         template_folder=str(frontend_root / "templates"),
         static_folder=str(frontend_root / "static"),
         static_url_path="/static",
-        instance_path=str(project_root / "instance"),
+        instance_path=str(instance_root),
     )
     app.config.from_mapping(
-        DATABASE=str(project_root / "instance" / "mary_luna.sqlite3"),
+        DATABASE=str(instance_root / "mary_luna.sqlite3"),
         MAX_CONTENT_LENGTH=32 * 1024,
         WHATSAPP_NUMBER=os.getenv("WHATSAPP_NUMBER", ""),
         CONTACT_PHONE=os.getenv("CONTACT_PHONE", "81 1962 5639"),
