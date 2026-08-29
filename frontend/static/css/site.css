@@ -268,13 +268,17 @@ p { text-wrap: pretty; }
   color: var(--forest-deep);
   backdrop-filter: blur(10px);
 }
+.floating-card > div { min-width: 0; }
 .floating-card-top { right: 27px; top: 36px; }
 .floating-card-bottom { left: 28px; bottom: 30px; }
 .floating-card small, .floating-card strong { display: block; }
 .floating-card small { color: var(--muted); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; }
 .floating-card strong { font-size: 0.74rem; }
-.status-dot { width: 10px; height: 10px; border: 3px solid #f0def3; border-radius: 50%; background: var(--success); box-sizing: content-box; }
-.line-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--cream); font: 1.4rem Georgia, serif; }
+.status-dot { width: 10px; height: 10px; flex: 0 0 10px; border: 3px solid #f0def3; border-radius: 50%; background: var(--success); box-sizing: content-box; }
+.line-icon { position: relative; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; background: var(--cream); }
+.line-icon::before, .line-icon::after { position: absolute; top: 13px; width: 7px; height: 7px; border: 1.5px solid var(--forest); content: ""; }
+.line-icon::before { left: 7px; border-radius: 50%; background: var(--forest); }
+.line-icon::after { right: 7px; border-radius: 2px; }
 .hero-botanical { position: absolute; right: 40px; bottom: 22px; width: 150px; height: 145px; opacity: 0.42; }
 .hero-botanical::before { position: absolute; left: 72px; bottom: 0; width: 1px; height: 140px; background: #fff; content: ""; transform: rotate(12deg); }
 .hero-botanical i { position: absolute; width: 72px; height: 27px; border: 1px solid #fff; border-radius: 100% 0 100% 0; }
@@ -669,7 +673,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--forest); outline
 
 @media (max-width: 420px) {
   .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
-  .hero-art { min-height: 440px; }
+  .hero-art { min-height: 520px; }
   .hero-message > strong { font-size: 2.3rem; }
   .floating-card { min-width: 178px; }
   .floating-card strong { font-size: 0.67rem; }

@@ -87,6 +87,8 @@ def test_sticky_header_original_mark_and_clickable_service_cards(client):
     assert 'class="site-chrome"' in home
     assert '<span class="brand-mark" aria-hidden="true">Ψ</span>' in home
     assert 'class="info-card" href="/servicios#terapia-pareja"' in home
+    assert '<span class="line-icon" aria-hidden="true"></span>' in home
+    assert "⌁" not in home
     assert "Conocer más" not in home
 
 
