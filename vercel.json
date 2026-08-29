@@ -2,9 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "web": {
-      "entrypoint": "app.py",
-      "routePrefix": "/",
-      "excludeFiles": "{tests/**,supabase/**,instance/**,.pytest_cache/**}"
+      "root": ".",
+      "entrypoint": "app.py"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
 }
