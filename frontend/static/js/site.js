@@ -1,15 +1,26 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 
-menuButton?.addEventListener("click", () => {
-  const open = navigation.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(open));
-});
+function setMenu(open) {
+  navigation?.classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open);
+  menuButton?.setAttribute("aria-expanded", String(open));
+  menuButton?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+}
+
+menuButton?.addEventListener("click", () => setMenu(!navigation.classList.contains("open")));
 
 navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  navigation.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
+  setMenu(false);
 }));
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenu(false);
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 920) setMenu(false);
+});
 
 const contactForm = document.querySelector("#contact-form");
 contactForm?.addEventListener("submit", async (event) => {

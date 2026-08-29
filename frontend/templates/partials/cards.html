@@ -1,10 +1,10 @@
 {% macro service_card(icon, title, text, slug="") %}
-<article class="info-card">
+<a class="info-card" href="{{ url_for('pages.services') }}{{ '#' ~ slug if slug else '' }}" aria-label="Consultar información sobre {{ title }}">
   <span class="icon-box" aria-hidden="true">{{ icon }}</span>
   <h3>{{ title }}</h3>
   <p>{{ text }}</p>
-  <a href="{{ url_for('pages.services') }}{{ '#' ~ slug if slug else '' }}">Conocer más <span aria-hidden="true">→</span></a>
-</article>
+  <span class="card-arrow" aria-hidden="true">↗</span>
+</a>
 {% endmacro %}
 
 {% macro benefit(icon, title, text) %}

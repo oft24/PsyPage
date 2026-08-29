@@ -9,11 +9,13 @@ SQLite queda disponible para pruebas locales.
 ```powershell
 python -m pip install -r requirements.txt
 $env:WHATSAPP_NUMBER="5281XXXXXXXX"
-python app.py
+python -m flask --app app run --host=0.0.0.0 --port=5000 --no-debugger --no-reload
 ```
 
 Antes de usar la agenda, ejecuta `supabase/schema.sql` en el SQL Editor del
-proyecto Supabase. Después abre `http://127.0.0.1:5000`.
+proyecto Supabase. Después abre `http://127.0.0.1:5000` en este equipo o la
+dirección IPv4 local que Flask muestra en la terminal para acceder desde otro
+dispositivo de la misma red.
 
 ## Configuración opcional
 

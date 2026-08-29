@@ -3,49 +3,78 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#6f347e">
+    <meta name="theme-color" content="#54235f">
+    <meta name="color-scheme" content="light">
     <meta name="description" content="{% block description %}Terapia de pareja y psicoterapia individual con la Lic. Mary Luna en Guadalupe, Nuevo León, y en línea.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
     <meta property="og:title" content="Lic. Mary Luna | Psicóloga">
     <meta property="og:description" content="Terapia de pareja, TCC y terapia breve centrada en soluciones.">
-    <meta property="og:image" content="{{ url_for('static', filename='img/og-mary-luna.png', _external=True) }}">
+    <meta property="og:image" content="{{ url_for('static', filename='img/mary-luna.png', _external=True) }}">
     <title>{% block title %}Lic. Mary Luna | Psicóloga{% endblock %}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
     {% block head %}{% endblock %}
   </head>
   <body data-page="{{ active }}">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href="{{ url_for('pages.home') }}" aria-label="Mary Luna, inicio">
-          <span class="brand-mark" aria-hidden="true">Ψ</span>
-          <span><strong>Mary Luna</strong><small>PSICOTERAPIA E HIPNOSIS</small></span>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b class="sr-only">Abrir menú</b></button>
-        <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
-          <a class="{{ 'active' if active == 'home' }}" href="{{ url_for('pages.home') }}">Inicio</a>
-          <a class="{{ 'active' if active == 'about' }}" href="{{ url_for('pages.about') }}">Sobre mí</a>
-          <a class="{{ 'active' if active == 'services' }}" href="{{ url_for('pages.services') }}">Servicios</a>
-          <a class="{{ 'active' if active == 'approach' }}" href="{{ url_for('pages.approach') }}">Enfoque</a>
-          <a class="{{ 'active' if active == 'faq' }}" href="{{ url_for('pages.faq') }}">Preguntas frecuentes</a>
-          <a class="{{ 'active' if active == 'contact' }}" href="{{ url_for('pages.contact') }}">Contacto</a>
-          <a class="button button-primary nav-cta" href="{{ url_for('pages.booking') }}">Agendar una cita</a>
-        </nav>
+
+    <div class="site-chrome">
+      <div class="top-note">
+        <div class="container">
+          <span><i aria-hidden="true"></i> Atención presencial en Guadalupe, N.L. y en línea para todo México</span>
+          <a href="{{ url_for('pages.booking') }}">Consultar disponibilidad <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-    </header>
+
+      <header class="site-header">
+        <div class="container nav-wrap">
+          <a class="brand" href="{{ url_for('pages.home') }}" aria-label="Mary Luna, inicio">
+            <span class="brand-mark" aria-hidden="true">Ψ</span>
+            <span><strong>Mary Luna</strong><small>PSICOLOGÍA · PSICOTERAPIA</small></span>
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+            <a class="{{ 'active' if active == 'home' }}" href="{{ url_for('pages.home') }}">Inicio</a>
+            <a class="{{ 'active' if active == 'about' }}" href="{{ url_for('pages.about') }}">Sobre mí</a>
+            <a class="{{ 'active' if active == 'services' }}" href="{{ url_for('pages.services') }}">Servicios</a>
+            <a class="{{ 'active' if active == 'approach' }}" href="{{ url_for('pages.approach') }}">Enfoque</a>
+            <a class="{{ 'active' if active == 'faq' }}" href="{{ url_for('pages.faq') }}">Preguntas</a>
+            <a class="{{ 'active' if active == 'contact' }}" href="{{ url_for('pages.contact') }}">Contacto</a>
+            <a class="button button-primary nav-cta" href="{{ url_for('pages.booking') }}">Agendar cita <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </header>
+    </div>
 
     <main id="contenido">{% block content %}{% endblock %}</main>
 
     <footer class="footer">
+      <div class="container footer-lead">
+        <p>Tu bienestar puede comenzar con una conversación.</p>
+        <a class="button button-light" href="{{ url_for('pages.booking') }}">Solicitar una cita <span aria-hidden="true">↗</span></a>
+      </div>
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="{{ url_for('pages.home') }}"><span class="brand-mark">Ψ</span><strong>Mary Luna</strong></a>
-          <p>Terapia de pareja y psicoterapia individual con enfoque cognitivo conductual, presencial en Guadalupe, Nuevo León, y en línea.</p>
+          <a class="brand brand-light" href="{{ url_for('pages.home') }}"><span class="brand-mark" aria-hidden="true">Ψ</span><span><strong>Mary Luna</strong><small>PSICOLOGÍA · PSICOTERAPIA</small></span></a>
+          <p>Terapia de pareja y psicoterapia individual con un proceso claro, confidencial y centrado en objetivos.</p>
         </div>
-        <div><h3>Navegación</h3><a href="{{ url_for('pages.home') }}">Inicio</a><a href="{{ url_for('pages.about') }}">Sobre mí</a><a href="{{ url_for('pages.services') }}">Servicios</a><a href="{{ url_for('pages.approach') }}">Enfoque</a><a href="{{ url_for('pages.faq') }}">Preguntas frecuentes</a></div>
-        <div><h3>Contacto</h3><p>Santa Claudia 1339, La Purísima, Guadalupe, N.L. 67123</p><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><a class="footer-doctoralia" href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Perfil en Doctoralia ↗</a></div>
+        <div>
+          <h3>Explora</h3>
+          <a href="{{ url_for('pages.about') }}">Sobre mí</a>
+          <a href="{{ url_for('pages.services') }}">Servicios</a>
+          <a href="{{ url_for('pages.approach') }}">Enfoque</a>
+          <a href="{{ url_for('pages.faq') }}">Preguntas frecuentes</a>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <p>Santa Claudia 1339, La Purísima,<br>Guadalupe, N.L. 67123</p>
+          <a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a>
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <a class="footer-doctoralia" href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Doctoralia <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <div class="container footer-legal">
         <p>La información de este sitio es informativa y no sustituye una evaluación profesional. En una emergencia, comunícate con los servicios de tu localidad.</p>

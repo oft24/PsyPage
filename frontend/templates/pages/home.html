@@ -1,122 +1,141 @@
 {% extends "base.html" %}
-{% from "partials/cards.html" import service_card, benefit %}
+{% from "partials/cards.html" import service_card %}
 {% block content %}
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="pill">Psicóloga · Cédula profesional 11986633</span>
-      <h1>Un espacio profesional y seguro para cuidar tu bienestar emocional.</h1>
-      <p>Terapia de pareja y psicoterapia individual con enfoque cognitivo conductual y breve centrado en soluciones. Consultas presenciales en Guadalupe, Nuevo León, y sesiones en línea.</p>
-      <div class="button-row"><a class="button button-primary" href="{{ url_for('pages.booking') }}">Agendar una cita</a><a class="button button-outline" href="{{ url_for('pages.approach') }}">Conocer mi enfoque</a></div>
-      <small>¿Prefieres resolver dudas? <a href="{{ url_for('pages.contact') }}">Escríbeme directamente</a></small>
+      <span class="eyebrow"><i aria-hidden="true"></i> Psicóloga · Cédula profesional 11986633</span>
+      <h1>Un espacio para entender lo que sientes y avanzar con claridad.</h1>
+      <p class="hero-intro">Terapia de pareja y psicoterapia individual con enfoque cognitivo conductual y breve centrado en soluciones.</p>
+      <div class="button-row">
+        <a class="button button-primary button-large" href="{{ url_for('pages.booking') }}">Agendar una cita <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="{{ url_for('pages.approach') }}">Conocer el enfoque <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="hero-facts" aria-label="Datos principales">
+        <li><strong>Presencial</strong><span>Guadalupe, N.L.</span></li>
+        <li><strong>En línea</strong><span>Atención en todo México</span></li>
+        <li><strong>50–60 min</strong><span>Por sesión</span></li>
+      </ul>
     </div>
-    <figure class="hero-media">
-      <img class="hero-image" src="{{ url_for('static', filename='img/consultorio-mary-luna.png') }}" alt="Consultorio de la Lic. Mary Luna en Guadalupe, Nuevo León" width="1600" height="1200" fetchpriority="high">
-    </figure>
-  </div>
-  <div class="container trust-strip" aria-label="Principios de atención">
-    <span><i aria-hidden="true">▣</i><b>Atención confidencial</b></span>
-    <span><i aria-hidden="true">⌾</i><b>Consulta presencial y en línea</b></span>
-    <span><i aria-hidden="true">♙</i><b>Acompañamiento personalizado</b></span>
-    <span><i aria-hidden="true">♙</i><b>Ética profesional</b></span>
+
+    <aside class="hero-art" aria-label="Atención psicológica presencial y en línea">
+      <div class="hero-shape hero-shape-one" aria-hidden="true"></div>
+      <div class="hero-shape hero-shape-two" aria-hidden="true"></div>
+      <div class="hero-botanical" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hero-message">
+        <span>ATENCIÓN PSICOLÓGICA</span>
+        <strong>Un proceso claro,<br>humano y confidencial.</strong>
+        <p>Herramientas prácticas para construir cambios que puedas llevar a tu vida diaria.</p>
+      </div>
+      <div class="floating-card floating-card-top"><span class="status-dot" aria-hidden="true"></span><div><small>Agenda</small><strong>Disponibilidad abierta</strong></div></div>
+      <div class="floating-card floating-card-bottom"><span class="line-icon" aria-hidden="true">⌁</span><div><small>Modalidad</small><strong>Presencial · En línea</strong></div></div>
+    </aside>
   </div>
 </section>
 
-<section class="assurance-section" aria-labelledby="assurance-title">
-  <h2 class="sr-only" id="assurance-title">Características de nuestra atención</h2>
-  <div class="container assurance-grid">
-    <article class="assurance-card">
-      <span class="assurance-icon" aria-hidden="true">♢</span>
-      <div><h3>Confidencialidad</h3><p>Absoluto resguardo de tu privacidad y datos.</p></div>
-    </article>
-    <article class="assurance-card">
-      <span class="assurance-icon" aria-hidden="true">♡</span>
-      <div><h3>Atención personalizada</h3><p>Tratamientos diseñados según tu ritmo único.</p></div>
-    </article>
-    <article class="assurance-card">
-      <span class="assurance-icon" aria-hidden="true">▣</span>
-      <div><h3>Modalidad en línea</h3><p>Sesiones cómodas y seguras estés donde estés.</p></div>
-    </article>
-    <article class="assurance-card">
-      <span class="assurance-icon" aria-hidden="true">▦</span>
-      <div><h3>Modalidad presencial</h3><p>Consultorio privado con ambiente tranquilo.</p></div>
-    </article>
+<section class="trust-bar" aria-labelledby="trust-title">
+  <h2 class="sr-only" id="trust-title">Principios de atención</h2>
+  <div class="container trust-grid">
+    <article><span>01</span><div><strong>Confidencialidad</strong><p>Tu privacidad guía todo el proceso.</p></div></article>
+    <article><span>02</span><div><strong>Atención personalizada</strong><p>Objetivos ajustados a tu historia y ritmo.</p></div></article>
+    <article><span>03</span><div><strong>Herramientas prácticas</strong><p>Recursos aplicables fuera de consulta.</p></div></article>
+    <article><span>04</span><div><strong>Ética profesional</strong><p>Comunicación clara y sin juicios.</p></div></article>
   </div>
 </section>
 
-<section class="section">
-  <div class="container about-preview">
-    <div class="portrait-wrap"><img src="{{ url_for('static', filename='img/mary-luna.png') }}" alt="Retrato de la psicóloga Mary Luna"></div>
-    <div><span class="pill">Sobre mí</span><h2>Hola, soy la Lic. Mary Luna</h2><p>Me especializo en terapia de pareja y acompañamiento individual con Terapia Cognitivo Conductual. Trabajo con objetivos claros, escucha profesional y herramientas prácticas para ayudarte a comprender los conflictos y construir cambios aplicables a tu vida cotidiana.</p><ul class="check-list"><li>Licenciada en Psicología</li><li>Cédula profesional 11986633</li><li>Terapia Cognitivo Conductual</li><li>Terapia breve centrada en soluciones</li></ul><a class="button button-outline" href="{{ url_for('pages.about') }}">Conoce más sobre mi enfoque</a></div>
+<section class="section intro-section">
+  <div class="container intro-grid">
+    <div class="portrait-stage">
+      <div class="portrait-wrap"><img src="{{ url_for('static', filename='img/mary-luna.png') }}" alt="Retrato de la psicóloga Mary Luna" width="960" height="958" loading="lazy"></div>
+      <div class="portrait-caption"><span>MARY LUNA</span><strong>Psicóloga clínica</strong></div>
+    </div>
+    <div class="intro-copy">
+      <span class="eyebrow"><i aria-hidden="true"></i> Sobre mí</span>
+      <h2>Acompañamiento profesional con calidez y dirección.</h2>
+      <p class="lead">Hola, soy la Lic. Mary Luna. Me especializo en terapia de pareja y acompañamiento individual mediante Terapia Cognitivo Conductual.</p>
+      <p>Trabajo desde un espacio neutral y seguro para comprender lo que estás viviendo, establecer objetivos claros y convertir lo revisado en herramientas útiles para tu día a día.</p>
+      <div class="credential-row">
+        <span><strong>9 años</strong><small>de experiencia clínica</small></span>
+        <span><strong>81</strong><small>opiniones en Doctoralia</small></span>
+        <span><strong>2 modalidades</strong><small>presencial y en línea</small></span>
+      </div>
+      <a class="text-link" href="{{ url_for('pages.about') }}">Conocer mi trayectoria <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
-<section class="section section-tint">
+<section class="section services-home">
   <div class="container">
-    <header class="section-heading"><span class="pill">Servicios</span><h2>Apoyo profesional adaptado a diferentes necesidades emocionales</h2><p>Un enfoque integrativo enfocado en metas realizables en el menor tiempo posible.</p></header>
+    <header class="section-heading section-heading-split">
+      <div><span class="eyebrow eyebrow-light"><i aria-hidden="true"></i> Servicios</span><h2>Hay distintas formas de empezar a sentirte mejor.</h2></div>
+      <p>El acompañamiento se adapta a cada persona o pareja. La primera sesión nos ayuda a comprender tu situación y definir el punto de partida.</p>
+    </header>
     <div class="card-grid">
-      {{ service_card("♡", "Terapia de pareja", "Comunicación, manejo de conflictos y reconstrucción de la confianza.", "terapia-pareja") }}
-      {{ service_card("♙", "Psicoterapia individual", "Acompañamiento con TCC y terapia breve centrada en soluciones.", "psicoterapia-individual") }}
-      {{ service_card("≋", "Ansiedad", "Herramientas para reconocer pensamientos, emociones y respuestas de ansiedad.", "ansiedad") }}
-      {{ service_card("☁", "Depresión", "Proceso terapéutico para comprender síntomas y recuperar actividades significativas.", "depresion") }}
-      {{ service_card("✺", "Estrés", "Estrategias de afrontamiento, autocuidado y organización de demandas.", "estres") }}
-      {{ service_card("◉", "Hipnosis", "Recurso complementario dentro de un plan terapéutico individualizado.", "hipnosis") }}
+      {{ service_card("01", "Terapia de pareja", "Comunicación, manejo de conflictos y reconstrucción de acuerdos y confianza.", "terapia-pareja") }}
+      {{ service_card("02", "Psicoterapia individual", "Un proceso confidencial para comprender dificultades y desarrollar recursos.", "psicoterapia-individual") }}
+      {{ service_card("03", "Ansiedad y estrés", "Herramientas para reconocer patrones y responder de una manera más útil.", "ansiedad") }}
+      {{ service_card("04", "Depresión", "Acompañamiento para recuperar actividades, vínculos y rutinas significativas.", "depresion") }}
+      {{ service_card("05", "Vínculos y codependencia", "Trabajo con límites, necesidades personales y patrones relacionales.", "codependencia") }}
+      {{ service_card("06", "Hipnosis", "Recurso complementario dentro de un plan terapéutico individualizado.", "hipnosis") }}
     </div>
+    <div class="section-action"><a class="button button-light" href="{{ url_for('pages.services') }}">Explorar todos los servicios <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
 <section class="section process-section">
-  <div class="container">
-    <header class="section-heading"><span class="pill">Enfoque</span><h2>Un proceso claro, humano y personalizado</h2><p>Construimos una relación terapéutica sólida para avanzar paso a paso.</p></header>
-    <ol class="process"><li><b>Primer contacto</b><p>Agenda tu cita mediante nuestro portal o envía un mensaje.</p></li><li><b>Primera consulta</b><p>Evaluamos tu situación y establecemos objetivos claros.</p></li><li><b>Plan de acompañamiento</b><p>Diseñamos un plan terapéutico según tus metas.</p></li><li><b>Seguimiento</b><p>Analizamos tu avance y reforzamos herramientas.</p></li></ol>
+  <div class="container process-layout">
+    <header class="process-intro">
+      <span class="eyebrow"><i aria-hidden="true"></i> Cómo funciona</span>
+      <h2>Un primer paso sencillo, sin presión.</h2>
+      <p>Desde el contacto inicial sabrás qué sigue. La solicitud se revisa antes de confirmar la cita.</p>
+      <a class="button button-outline" href="{{ url_for('pages.booking') }}">Revisar horarios <span aria-hidden="true">↗</span></a>
+    </header>
+    <ol class="process process-stacked">
+      <li><div><b>Solicita tu cita</b><p>Elige modalidad, fecha y un horario disponible.</p></div></li>
+      <li><div><b>Primera consulta</b><p>Exploramos tu situación y definimos objetivos iniciales.</p></div></li>
+      <li><div><b>Plan personalizado</b><p>Acordamos el enfoque y las herramientas adecuadas para ti.</p></div></li>
+      <li><div><b>Seguimiento</b><p>Revisamos avances y ajustamos el proceso cuando sea necesario.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<section class="section section-tint">
+<section class="section modes-section">
   <div class="container">
-    <header class="section-heading"><span class="pill">Beneficios</span><h2>¿Por qué iniciar tu proceso en nuestro consultorio?</h2><p>Un modelo terapéutico con enfoque humano, avalado por experiencia y calidez.</p></header>
-    <div class="card-grid benefits">
-      {{ benefit("♢", "Atención confidencial", "Protegemos tu historia bajo altos estándares éticos.") }}
-      {{ benefit("♡", "Espacio sin juicios", "Un lugar seguro donde puedes expresarte libremente.") }}
-      {{ benefit("♧", "Acompañamiento personalizado", "Cada sesión se adapta a tus necesidades y ritmo.") }}
-      {{ benefit("♙", "Ética profesional", "Práctica respaldada por formación y rigor profesional.") }}
-      {{ benefit("⌾", "Presencial y en línea", "Flexibilidad para mantener la continuidad de tu proceso.") }}
-      {{ benefit("□", "Comunicación clara", "Explicaciones transparentes sobre cada técnica y avance.") }}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <header class="section-heading"><span class="pill">Modalidades</span><h2>Opciones diseñadas para adaptarse a tu ritmo de vida</h2><p>Ya sea cara a cara o de forma remota, la calidad de la terapia se mantiene íntegra.</p></header>
+    <header class="section-heading"><span class="eyebrow"><i aria-hidden="true"></i> Modalidades</span><h2>El mismo acompañamiento, estés donde estés.</h2><p>Elige la modalidad que mejor se integre a tu rutina.</p></header>
     <div class="mode-grid">
-      <article class="mode-card"><h3>⌾ Consulta presencial</h3><p>Visítanos en un consultorio especialmente acondicionado para garantizar tranquilidad, silencio y confidencialidad.</p><strong>La Purísima, Guadalupe, Nuevo León.</strong><div class="mini-map" aria-label="Mapa ilustrativo de la zona"><span>+</span></div><a class="button button-outline" href="{{ site.maps_url }}" target="_blank" rel="noreferrer">Ver ubicación en Google Maps</a></article>
-      <article class="mode-card"><h3>▣ Consulta en línea</h3><p>Obtén apoyo profesional desde la comodidad de tu hogar, oficina o espacio preferido. Usamos plataformas encriptadas para asegurar tu privacidad.</p><h4>Beneficios clave</h4><ul class="check-list"><li>Sin traslados ni pérdidas de tiempo</li><li>Mayor flexibilidad horaria</li><li>Atención para todo México</li><li>Misma calidez y rigor científico</li></ul><a class="button button-primary" href="{{ url_for('pages.booking', mode='en_linea') }}">Solicitar consulta en línea</a></article>
+      <article class="mode-card mode-card-presential">
+        <span class="mode-number">01</span>
+        <div><small>GUADALUPE, NUEVO LEÓN</small><h3>Consulta presencial</h3><p>Un espacio privado para conversar con calma y confidencialidad.</p><a class="text-link" href="{{ site.maps_url }}" target="_blank" rel="noopener noreferrer">Ver ubicación <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="mode-card mode-card-online">
+        <span class="mode-number">02</span>
+        <div><small>PARA TODO MÉXICO</small><h3>Consulta en línea</h3><p>Continuidad y flexibilidad desde un espacio en el que te sientas cómodo.</p><a class="text-link" href="{{ url_for('pages.booking', mode='en_linea') }}">Solicitar en línea <span aria-hidden="true">→</span></a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section section-tint">
+<section class="section testimonials-section">
   <div class="container">
-    <header class="section-heading"><span class="pill">Testimonios</span><h2>Lo que dicen quienes han confiado en mi acompañamiento</h2><p>Extractos de opiniones públicas verificadas en Doctoralia.</p></header>
+    <header class="section-heading section-heading-split"><div><span class="eyebrow"><i aria-hidden="true"></i> Opiniones verificadas</span><h2>Experiencias de quienes ya dieron el primer paso.</h2></div><p>Extractos de opiniones públicas verificadas en Doctoralia.</p></header>
     <div class="testimonials">
       <blockquote>
-        <span>“</span><b aria-label="5 de 5 estrellas">★★★★★</b>
-        <p>Me sentí muy cómodo en la primera cita. La doctora es muy agradable, explica detalladamente cómo trabajaremos y hay un ambiente de confianza y tranquilidad.</p>
+        <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p>“Me sentí muy cómodo en la primera cita. La doctora es muy agradable, explica detalladamente cómo trabajaremos y hay un ambiente de confianza y tranquilidad.”</p>
         <footer><strong>Milton G.</strong><small>Cita verificada · Enero de 2025</small></footer>
       </blockquote>
       <blockquote>
-        <span>“</span><b aria-label="5 de 5 estrellas">★★★★★</b>
-        <p>Una persona muy profesional, amable y capacitada, con mucha dedicación y paciencia. Su explicación de los temas relacionados con la terapia fue certera y amena.</p>
+        <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p>“Una persona muy profesional, amable y capacitada, con mucha dedicación y paciencia. Su explicación de los temas relacionados con la terapia fue certera y amena.”</p>
         <footer><strong>German</strong><small>Cita verificada · Junio de 2024</small></footer>
       </blockquote>
       <blockquote>
-        <span>“</span><b aria-label="5 de 5 estrellas">★★★★★</b>
-        <p>Me gustó mucho la atención brindada y la explicación de cómo funcionan las siguientes sesiones. Definitivamente seguiría trabajando con ella.</p>
+        <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p>“Me gustó mucho la atención brindada y la explicación de cómo funcionan las siguientes sesiones. Definitivamente seguiría trabajando con ella.”</p>
         <footer><strong>Eduarso I.</strong><small>Cita verificada · Marzo de 2024</small></footer>
       </blockquote>
     </div>
-    <p class="testimonials-source"><a href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Consultar todas las opiniones en Doctoralia <span aria-hidden="true">↗</span></a></p>
+    <p class="testimonials-source"><a href="{{ site.doctoralia_url }}" target="_blank" rel="noopener noreferrer">Consultar las 81 opiniones en Doctoralia <span aria-hidden="true">↗</span></a></p>
   </div>
 </section>
 

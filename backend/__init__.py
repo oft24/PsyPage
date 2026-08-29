@@ -29,7 +29,7 @@ def create_app(test_config=None):
         CONTACT_EMAIL=os.getenv("CONTACT_EMAIL", "maryreyesv@gmail.com"),
         SESSION_PRICE=os.getenv(
             "SESSION_PRICE",
-            "Desde $800 MXN · Pareja $1,000 MXN",
+            "Desde $800 MXN · Confirma según servicio",
         ),
         GOOGLE_MAPS_URL=os.getenv(
             "GOOGLE_MAPS_URL",

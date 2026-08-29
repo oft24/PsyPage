@@ -46,11 +46,12 @@ def test_public_pages_load(client):
         assert client.get(path).status_code == 200
 
 
-def test_profile_photo_and_doctoralia_link(client):
+def test_profile_photo_without_office_hero_and_doctoralia_link(client):
     home = client.get("/").get_data(as_text=True)
     booking = client.get("/agendar").get_data(as_text=True)
     assert "/static/img/mary-luna.png" in home
-    assert "/static/img/consultorio-mary-luna.png" in home
+    assert "/static/img/consultorio-mary-luna.png" not in home
+    assert "hero-art" in home
     assert "https://www.doctoralia.com.mx/perfil/mary-luna" in booking
     assert 'rel="noopener noreferrer"' in booking
 
@@ -60,7 +61,7 @@ def test_verified_testimonials_are_rendered(client):
     assert "Me sentí muy cómodo en la primera cita" in home
     assert "Una persona muy profesional, amable y capacitada" in home
     assert "Me gustó mucho la atención brindada" in home
-    assert "Consultar todas las opiniones en Doctoralia" in home
+    assert "Consultar las 81 opiniones en Doctoralia" in home
 
 
 def test_professional_profile_and_service_summaries_are_rendered(client):
@@ -71,11 +72,22 @@ def test_professional_profile_and_service_summaries_are_rendered(client):
     assert "Cédula profesional 11986633" in home
     assert "Maestría en Terapia Cognitivo Conductual" not in home
     assert "Cédula profesional: 11986633" in about
+    assert "Maestría en Terapia Breve Sistémica" in about
+    assert "81 opiniones publicadas en Doctoralia" in about
     assert 'href="/servicios#depresion"' in home
     assert 'id="depresion"' in services
     assert "Codependencia y dificultades relacionales" in services
     assert "Psicoterapia afirmativa LGBT+" in services
     assert "no sustituye una evaluación profesional" in services
+
+
+def test_sticky_header_original_mark_and_clickable_service_cards(client):
+    home = client.get("/").get_data(as_text=True)
+
+    assert 'class="site-chrome"' in home
+    assert '<span class="brand-mark" aria-hidden="true">Ψ</span>' in home
+    assert 'class="info-card" href="/servicios#terapia-pareja"' in home
+    assert "Conocer más" not in home
 
 
 def test_availability_and_booking_conflict(client):
