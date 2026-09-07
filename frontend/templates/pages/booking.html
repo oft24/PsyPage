@@ -10,7 +10,7 @@
         <h2>Detalles de la sesión</h2>
         <p>Solo usaremos estos datos para preparar el mensaje en tu dispositivo.</p>
         <fieldset><legend>Modalidad de atención</legend><div class="choice-row"><label><input type="radio" name="mode" value="presencial" checked><span>⌾ Presencial</span></label><label><input type="radio" name="mode" value="en_linea"><span>▣ En línea</span></label></div></fieldset>
-        <div class="form-grid"><label>Nombre completo<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>Teléfono<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[-0-9 +()]{8,20}" maxlength="20" required></label><label class="span-2">Correo electrónico (opcional)<input name="email" type="email" autocomplete="email" maxlength="160"></label><label class="honeypot" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-grid"><label>Nombre completo<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>Teléfono<input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="8" maxlength="20" required></label><label class="span-2">Correo electrónico (opcional)<input name="email" type="email" autocomplete="email" maxlength="160"></label><label class="honeypot" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <dl class="session-facts"><div><dt>Duración</dt><dd>50–60 minutos</dd></div><div><dt>Inversión</dt><dd>{{ site.price }}</dd></div></dl>
       </div>
       <div class="booking-calendar">
