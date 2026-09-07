@@ -10,11 +10,14 @@
     <meta property="og:locale" content="es_MX">
     <meta property="og:title" content="Lic. Mary Luna | Psicóloga">
     <meta property="og:description" content="Terapia de pareja, TCC y terapia breve centrada en soluciones.">
-    <meta property="og:image" content="{{ url_for('static', filename='img/mary-luna.png', _external=True) }}">
+    <meta property="og:url" content="{{ site.canonical }}">
+    <meta property="og:image" content="{{ site.url }}{{ url_for('static', filename='img/og-mary-luna.png') }}">
+    <link rel="canonical" href="{{ site.canonical }}">
     <title>{% block title %}Lic. Mary Luna | Psicóloga{% endblock %}</title>
     <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
     {% block head %}{% endblock %}
+    <script type="application/ld+json" nonce="{{ g.csp_nonce }}">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Mary Luna Psicóloga","url":"{{ site.url }}","telephone":"{{ site.phone }}","email":"{{ site.email }}","address":{"@type":"PostalAddress","streetAddress":"Santa Claudia 1339, La Purísima","addressLocality":"Guadalupe","addressRegion":"Nuevo León","postalCode":"67123","addressCountry":"MX"},"areaServed":"México"}</script>
   </head>
   <body data-page="{{ active }}">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -23,7 +26,7 @@
       <div class="top-note">
         <div class="container">
           <span><i aria-hidden="true"></i> Atención presencial en Guadalupe, N.L. y en línea para todo México</span>
-          <a href="{{ url_for('pages.booking') }}">Consultar disponibilidad <span aria-hidden="true">↗</span></a>
+          <a href="{{ url_for('pages.booking') }}">Solicitar una fecha <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -37,12 +40,12 @@
             <span></span><span></span><span></span>
           </button>
           <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
-            <a class="{{ 'active' if active == 'home' }}" href="{{ url_for('pages.home') }}">Inicio</a>
-            <a class="{{ 'active' if active == 'about' }}" href="{{ url_for('pages.about') }}">Sobre mí</a>
-            <a class="{{ 'active' if active == 'services' }}" href="{{ url_for('pages.services') }}">Servicios</a>
-            <a class="{{ 'active' if active == 'approach' }}" href="{{ url_for('pages.approach') }}">Enfoque</a>
-            <a class="{{ 'active' if active == 'faq' }}" href="{{ url_for('pages.faq') }}">Preguntas</a>
-            <a class="{{ 'active' if active == 'contact' }}" href="{{ url_for('pages.contact') }}">Contacto</a>
+            <a class="{{ 'active' if active == 'home' }}" {{ 'aria-current="page"'|safe if active == 'home' }} href="{{ url_for('pages.home') }}">Inicio</a>
+            <a class="{{ 'active' if active == 'about' }}" {{ 'aria-current="page"'|safe if active == 'about' }} href="{{ url_for('pages.about') }}">Sobre mí</a>
+            <a class="{{ 'active' if active == 'services' }}" {{ 'aria-current="page"'|safe if active == 'services' }} href="{{ url_for('pages.services') }}">Servicios</a>
+            <a class="{{ 'active' if active == 'approach' }}" {{ 'aria-current="page"'|safe if active == 'approach' }} href="{{ url_for('pages.approach') }}">Enfoque</a>
+            <a class="{{ 'active' if active == 'faq' }}" {{ 'aria-current="page"'|safe if active == 'faq' }} href="{{ url_for('pages.faq') }}">Preguntas</a>
+            <a class="{{ 'active' if active == 'contact' }}" {{ 'aria-current="page"'|safe if active == 'contact' }} href="{{ url_for('pages.contact') }}">Contacto</a>
             <a class="button button-primary nav-cta" href="{{ url_for('pages.booking') }}">Agendar cita <span aria-hidden="true">↗</span></a>
           </nav>
         </div>

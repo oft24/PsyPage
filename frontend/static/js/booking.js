@@ -1,6 +1,5 @@
 const form = document.querySelector("#booking-form");
 const dateInput = document.querySelector("#booking-date");
-const slots = document.querySelector("#slot-grid");
 const statusBox = document.querySelector("#booking-status");
 const today = new Date();
 const maxDate = new Date(today);
@@ -13,33 +12,6 @@ const toISO = (date) => {
 };
 dateInput.min = toISO(today);
 dateInput.max = toISO(maxDate);
-
-const selectedMode = () => form.querySelector('input[name="mode"]:checked').value;
-
-async function loadAvailability() {
-  if (!dateInput.value) return;
-  slots.innerHTML = '<p class="muted">Consultando horarios…</p>';
-  try {
-    const response = await fetch(`/api/availability?date=${encodeURIComponent(dateInput.value)}&mode=${selectedMode()}`);
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.message);
-    const available = result.slots.filter((slot) => slot.available);
-    slots.innerHTML = available.length
-      ? available.map((slot) => `<label><input type="radio" name="time" value="${slot.time}" required><span>${formatTime(slot.time)}</span></label>`).join("")
-      : '<p class="muted">No hay horarios libres ese día. Elige otra fecha.</p>';
-  } catch (error) {
-    slots.innerHTML = `<p class="error">${error.message || "No se pudo consultar la disponibilidad."}</p>`;
-  }
-}
-
-function formatTime(value) {
-  const [hour, minute] = value.split(":").map(Number);
-  const suffix = hour >= 12 ? "PM" : "AM";
-  return `${((hour + 11) % 12) + 1}:${String(minute).padStart(2, "0")} ${suffix}`;
-}
-
-dateInput.addEventListener("change", loadAvailability);
-form.querySelectorAll('input[name="mode"]').forEach((input) => input.addEventListener("change", loadAvailability));
 
 function formatDate(value) {
   const date = new Date(`${value}T12:00:00`);
@@ -59,7 +31,7 @@ function buildWhatsAppMessage(data) {
     `Teléfono: ${data.get("phone").trim()}`,
     `Modalidad: ${mode}`,
     `Fecha: ${formatDate(data.get("date"))}`,
-    `Horario: ${formatTime(data.get("time"))}`,
+    `Horario preferido: ${data.get("time")}`,
   ];
   const email = data.get("email").trim();
   const notes = data.get("notes").trim();
@@ -77,12 +49,6 @@ form.addEventListener("submit", (event) => {
     form.reportValidity();
     return;
   }
-  if (!form.querySelector('input[name="time"]:checked')) {
-    statusBox.textContent = "Selecciona uno de los horarios para continuar.";
-    statusBox.className = "form-status error";
-    return;
-  }
-
   const data = new FormData(form);
   if (data.get("website")) return;
   const whatsappNumber = (form.dataset.whatsappNumber || "").replace(/\D/g, "");

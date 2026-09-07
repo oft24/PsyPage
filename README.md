@@ -1,9 +1,9 @@
 # Mary Luna — sitio web
 
 Sitio multipágina para un consultorio de psicoterapia. El frontend se encuentra en
-`frontend/` y la aplicación y API en `backend/`. El formulario de agenda valida los
-datos y abre WhatsApp con la solicitud preparada; la persona revisa y envía el
-mensaje directamente al consultorio.
+`frontend/` y la aplicación Flask en `backend/`. Los formularios no guardan datos:
+la agenda prepara una solicitud localmente y abre WhatsApp para que la persona la
+revise y la envíe directamente al consultorio.
 
 ## Ejecutar
 
@@ -25,14 +25,11 @@ dispositivo de la misma red.
 - `SESSION_PRICE`
 - `GOOGLE_MAPS_URL`
 - `DOCTORALIA_URL`
-- `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`
-- `APPOINTMENT_STORAGE`: `supabase`, `sqlite` o `auto`
-- `RESEND_API_KEY`, `RESEND_FROM` y `NOTIFICATION_EMAIL`
+- `SITE_URL`: URL canónica pública.
 
-La clave publicable de Supabase puede usarse en clientes públicos; la seguridad
-de los datos depende de las políticas RLS incluidas en `supabase/schema.sql`.
-Nunca uses una clave secreta de Supabase en el navegador ni la guardes en el
-repositorio.
+El sitio público no expone endpoints para guardar citas o mensajes. Los archivos
+de integración anteriores permanecen únicamente como referencia y no se registran
+en la aplicación.
 
 ## Validar
 

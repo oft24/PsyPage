@@ -1,11 +1,10 @@
 import os
+import secrets
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, g
 
-from . import database
-from .api import api
 from .pages import pages
 
 
@@ -28,7 +27,6 @@ def create_app(test_config=None):
     )
     app.config.from_mapping(
         DATABASE=str(instance_root / "mary_luna.sqlite3"),
-        MAX_CONTENT_LENGTH=32 * 1024,
         WHATSAPP_NUMBER=os.getenv("WHATSAPP_NUMBER", "528119625639"),
         CONTACT_PHONE=os.getenv("CONTACT_PHONE", "81 1962 5639"),
         CONTACT_EMAIL=os.getenv("CONTACT_EMAIL", "maryreyesv@gmail.com"),
@@ -44,27 +42,39 @@ def create_app(test_config=None):
             "DOCTORALIA_URL",
             "https://www.doctoralia.com.mx/perfil/mary-luna",
         ),
-        APPOINTMENT_STORAGE=os.getenv("APPOINTMENT_STORAGE", "auto"),
-        SUPABASE_URL=os.getenv("SUPABASE_URL")
-        or os.getenv("NEXT_PUBLIC_SUPABASE_URL", ""),
-        SUPABASE_PUBLISHABLE_KEY=os.getenv("SUPABASE_PUBLISHABLE_KEY")
-        or os.getenv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", ""),
-        RESEND_API_KEY=os.getenv("RESEND_API_KEY", ""),
-        RESEND_FROM=os.getenv(
-            "RESEND_FROM",
-            "Mary Luna Citas <citas@marylunapsicologa.com>",
-        ),
-        NOTIFICATION_EMAIL=os.getenv("NOTIFICATION_EMAIL", ""),
+        SITE_URL=os.getenv("SITE_URL", "https://psicologamaryluna.com"),
     )
     if test_config:
         app.config.update(test_config)
 
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
-    database.init_app(app)
     app.register_blueprint(pages)
-    app.register_blueprint(api)
 
-    with app.app_context():
-        database.init_db()
+    @app.before_request
+    def create_csp_nonce():
+        g.csp_nonce = secrets.token_urlsafe(16)
+
+    @app.after_request
+    def secure_response(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault(
+            "Permissions-Policy",
+            "camera=(), microphone=(), geolocation=(), payment=()",
+        )
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; base-uri 'self'; form-action 'self'; "
+            "frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; "
+            f"style-src 'self'; script-src 'self' 'nonce-{g.csp_nonce}' https://static.cloudflareinsights.com; "
+            "connect-src 'self' https://cloudflareinsights.com",
+        )
+        if not app.testing:
+            response.headers.setdefault(
+                "Strict-Transport-Security",
+                "max-age=31536000; includeSubDomains",
+            )
+        return response
 
     return app

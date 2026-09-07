@@ -1,25 +1,27 @@
 {% extends "base.html" %}
-{% block title %}Agendar consulta | Mary Luna{% endblock %}
+{% block title %}Solicitar cita por WhatsApp | Mary Luna{% endblock %}
+{% block description %}Solicita una cita de psicoterapia con Mary Luna por WhatsApp. Indica la modalidad, fecha y horario que prefieres.{% endblock %}
 {% block content %}
-<section class="page-hero compact"><div class="container section-heading"><span class="pill">Agenda</span><h1>Solicita tu primera sesión con facilidad</h1><p>Selecciona modalidad, fecha y horario. Prepararemos tu solicitud para enviarla por WhatsApp.</p></div></section>
+<section class="page-hero compact"><div class="container section-heading"><span class="pill">Agenda</span><h1>Solicita tu cita por WhatsApp</h1><p>Indica cuándo te gustaría asistir. Confirmaremos contigo la disponibilidad directamente por WhatsApp.</p></div></section>
 <section class="section section-tint booking-page">
   <div class="container booking-shell" id="booking-app">
-    <form id="booking-form" data-whatsapp-number="{{ site.whatsapp }}" novalidate>
+    <form id="booking-form" data-whatsapp-number="{{ site.whatsapp }}">
       <div class="booking-details">
         <h2>Detalles de la sesión</h2>
-        <p>Completa tus datos para solicitar la consulta.</p>
+        <p>Solo usaremos estos datos para preparar el mensaje en tu dispositivo.</p>
         <fieldset><legend>Modalidad de atención</legend><div class="choice-row"><label><input type="radio" name="mode" value="presencial" checked><span>⌾ Presencial</span></label><label><input type="radio" name="mode" value="en_linea"><span>▣ En línea</span></label></div></fieldset>
         <div class="form-grid"><label>Nombre completo<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label><label>Teléfono<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()\-]{8,20}" maxlength="20" required></label><label class="span-2">Correo electrónico (opcional)<input name="email" type="email" autocomplete="email" maxlength="160"></label><label class="honeypot" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <dl class="session-facts"><div><dt>Duración</dt><dd>50–60 minutos</dd></div><div><dt>Inversión</dt><dd>{{ site.price }}</dd></div></dl>
       </div>
       <div class="booking-calendar">
-        <h2>Elige fecha y horario</h2>
-        <label class="date-field">Fecha<input id="booking-date" name="date" type="date" required></label>
-        <fieldset><legend>Horarios para solicitar</legend><div class="slot-grid" id="slot-grid"><p class="muted">Selecciona una fecha para consultar horarios.</p></div></fieldset>
-        <label>Nota para la consulta (opcional)<textarea name="notes" rows="3" maxlength="600"></textarea></label>
-        <label class="consent"><input name="consent" type="checkbox" required> <span>Acepto abrir WhatsApp con estos datos. Podré revisar el mensaje antes de enviarlo.</span></label>
+        <h2>¿Cuándo te gustaría asistir?</h2>
+        <label class="date-field">Fecha deseada<input id="booking-date" name="date" type="date" required></label>
+        <label>Horario preferido<select name="time" required><option value="">Selecciona una opción</option><option>Mañana, de 9:00 AM a 12:00 PM</option><option>Mediodía, de 12:00 PM a 3:00 PM</option><option>Tarde, de 3:00 PM a 7:00 PM</option><option>Cualquier horario disponible</option></select></label>
+        <p class="availability-note"><strong>La fecha no queda reservada todavía.</strong> La disponibilidad se confirma en la conversación de WhatsApp.</p>
+        <label>Nota breve (opcional)<textarea name="notes" rows="3" maxlength="400" placeholder="Evita incluir información clínica sensible."></textarea></label>
+        <label class="consent"><input name="consent" type="checkbox" required> <span>Acepto abrir WhatsApp con estos datos y revisar el mensaje antes de enviarlo.</span></label>
         <button class="button button-primary button-wide" type="submit">Continuar en WhatsApp <span aria-hidden="true">↗</span></button>
-        <p class="booking-disclaimer">El horario queda sujeto a confirmación. La página no enviará el mensaje por ti.</p>
+        <p class="booking-disclaimer">La fecha y el horario quedan sujetos a confirmación. La página no enviará el mensaje por ti.</p>
         <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
       </div>
     </form>

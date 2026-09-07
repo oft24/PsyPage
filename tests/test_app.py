@@ -1,33 +1,22 @@
-from datetime import date, timedelta
-
 import pytest
 
 from backend import create_app
 
 
-@pytest.fixture()
-def app(tmp_path):
+@pytest.fixture(scope="module")
+def app(tmp_path_factory):
+    test_root = tmp_path_factory.mktemp("mary-luna")
     return create_app(
         {
             "TESTING": True,
-            "DATABASE": str(tmp_path / "test.sqlite3"),
-            "APPOINTMENT_STORAGE": "sqlite",
-            "RESEND_API_KEY": "",
-            "NOTIFICATION_EMAIL": "",
+            "DATABASE": str(test_root / "test.sqlite3"),
         }
     )
 
 
-@pytest.fixture()
+@pytest.fixture(scope="module")
 def client(app):
     return app.test_client()
-
-
-def next_weekday():
-    candidate = date.today() + timedelta(days=1)
-    while candidate.weekday() == 6:
-        candidate += timedelta(days=1)
-    return candidate.isoformat()
 
 
 def test_public_pages_load(client):
@@ -41,6 +30,8 @@ def test_public_pages_load(client):
         "/agendar",
         "/aviso-de-privacidad",
         "/terminos-de-servicio",
+        "/robots.txt",
+        "/sitemap.xml",
     )
     for path in paths:
         assert client.get(path).status_code == 200
@@ -97,56 +88,38 @@ def test_booking_opens_whatsapp_with_prefilled_request(client):
 
     assert 'data-whatsapp-number="528119625639"' in booking
     assert "Continuar en WhatsApp" in booking
-    assert "Podré revisar el mensaje antes de enviarlo" in booking
+    assert "revisar el mensaje antes de enviarlo" in booking
 
     with open("frontend/static/js/booking.js", encoding="utf-8") as script_file:
         booking_script = script_file.read()
 
     assert "https://wa.me/" in booking_script
-    assert 'fetch("/api/appointments"' not in booking_script
+    assert 'fetch(' not in booking_script
     assert "Modalidad:" in booking_script
-    assert "Horario:" in booking_script
+    assert "Horario preferido:" in booking_script
+    assert "Fecha deseada" in booking
+    assert "La fecha no queda reservada todavía" in booking
 
 
-def test_availability_and_booking_conflict(client):
-    appointment_date = next_weekday()
-    availability = client.get(f"/api/availability?date={appointment_date}&mode=presencial")
-    assert availability.status_code == 200
-    assert len(availability.get_json()["slots"]) == 5
-
-    payload = {
-        "name": "Persona de Prueba",
-        "phone": "8112345678",
-        "email": "persona@example.com",
-        "mode": "presencial",
-        "date": appointment_date,
-        "time": "11:00",
-        "notes": "Primera consulta",
-        "consent": True,
-    }
-    created = client.post("/api/appointments", json=payload)
-    assert created.status_code == 201
-    assert created.get_json()["appointment_id"] > 0
-    assert created.get_json()["notification_sent"] is False
-
-    conflict = client.post("/api/appointments", json=payload)
-    assert conflict.status_code == 409
+def test_public_apis_do_not_collect_personal_data(client):
+    assert client.get("/api/availability?date=2026-10-10&mode=presencial").status_code == 404
+    assert client.post("/api/appointments", json={"name": "Persona"}).status_code == 404
+    assert client.post("/api/contact", json={"name": "Persona"}).status_code == 404
 
 
-def test_booking_rejects_invalid_fields(client):
-    response = client.post("/api/appointments", json={"name": "x"})
-    assert response.status_code == 400
-    assert "phone" in response.get_json()["fields"]
+def test_seo_and_security_metadata(client):
+    response = client.get("/")
+    home = response.get_data(as_text=True)
+    assert 'rel="canonical" href="https://psicologamaryluna.com"' in home
+    assert 'application/ld+json' in home
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
+    assert "https://psicologamaryluna.com/agendar" in client.get("/sitemap.xml").get_data(as_text=True)
 
 
-def test_contact_message_is_saved(client):
-    response = client.post(
-        "/api/contact",
-        json={
-            "name": "Persona de Prueba",
-            "email": "persona@example.com",
-            "phone": "",
-            "message": "Quisiera recibir información sobre una consulta.",
-        },
-    )
-    assert response.status_code == 201
+def test_contact_uses_direct_channels_without_storage_form(client):
+    contact = client.get("/contacto").get_data(as_text=True)
+    assert 'id="contact-form"' not in contact
+    assert "Este sitio no guarda mensajes ni datos de contacto" in contact
+    assert 'href="/agendar"' in contact

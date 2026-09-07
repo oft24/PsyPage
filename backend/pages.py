@@ -1,6 +1,6 @@
 from datetime import date
 
-from flask import Blueprint, current_app, render_template
+from flask import Blueprint, Response, current_app, render_template, request
 
 
 pages = Blueprint("pages", __name__)
@@ -8,6 +8,7 @@ pages = Blueprint("pages", __name__)
 
 @pages.app_context_processor
 def inject_site_settings():
+    site_url = current_app.config["SITE_URL"].rstrip("/")
     return {
         "site": {
             "phone": current_app.config["CONTACT_PHONE"],
@@ -17,6 +18,8 @@ def inject_site_settings():
             "maps_url": current_app.config["GOOGLE_MAPS_URL"],
             "doctoralia_url": current_app.config["DOCTORALIA_URL"],
             "year": date.today().year,
+            "url": site_url,
+            "canonical": f"{site_url}{request.path if request.path != '/' else ''}",
         }
     }
 
@@ -64,4 +67,29 @@ def privacy():
 @pages.get("/terminos-de-servicio")
 def terms():
     return render_template("pages/legal.html", kind="terms", active="")
+
+
+@pages.get("/robots.txt")
+def robots():
+    site_url = current_app.config["SITE_URL"].rstrip("/")
+    return Response(
+        f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n",
+        mimetype="text/plain",
+    )
+
+
+@pages.get("/sitemap.xml")
+def sitemap():
+    site_url = current_app.config["SITE_URL"].rstrip("/")
+    paths = (
+        "", "/sobre-mi", "/servicios", "/enfoque",
+        "/preguntas-frecuentes", "/contacto", "/agendar",
+        "/aviso-de-privacidad", "/terminos-de-servicio",
+    )
+    urls = "".join(f"<url><loc>{site_url}{path}</loc></url>" for path in paths)
+    return Response(
+        f'<?xml version="1.0" encoding="UTF-8"?>'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
+        mimetype="application/xml",
+    )
 
