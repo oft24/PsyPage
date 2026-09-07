@@ -28,14 +28,11 @@ function buildWhatsAppMessage(data) {
     "Hola, Lic. Mary Luna. Quiero solicitar una cita.",
     "",
     `Nombre: ${data.get("name").trim()}`,
-    `Teléfono: ${data.get("phone").trim()}`,
     `Modalidad: ${mode}`,
     `Fecha: ${formatDate(data.get("date"))}`,
     `Horario preferido: ${data.get("time")}`,
   ];
-  const email = data.get("email").trim();
   const notes = data.get("notes").trim();
-  if (email) lines.push(`Correo: ${email}`);
   if (notes) lines.push(`Nota: ${notes}`);
   lines.push("", "Entiendo que el horario está sujeto a confirmación.");
   return lines.join("\n");
@@ -50,7 +47,6 @@ form.addEventListener("submit", (event) => {
     return;
   }
   const data = new FormData(form);
-  if (data.get("website")) return;
   const whatsappNumber = (form.dataset.whatsappNumber || "").replace(/\D/g, "");
   if (!whatsappNumber) {
     statusBox.textContent = "No pudimos abrir WhatsApp. Llama al 81 1962 5639 para solicitar tu cita.";
@@ -65,7 +61,7 @@ form.addEventListener("submit", (event) => {
   whatsappLink.rel = "noopener noreferrer";
   whatsappLink.textContent = "Abrir WhatsApp";
   statusBox.replaceChildren(
-    "WhatsApp tiene tu solicitud preparada. Revisa el mensaje y presiona Enviar. ",
+    "Tu mensaje está preparado. Ábrelo en WhatsApp, revísalo y presiona Enviar. ",
     whatsappLink,
   );
   statusBox.className = "form-status success";
@@ -74,4 +70,5 @@ form.addEventListener("submit", (event) => {
 
 const requestedMode = new URLSearchParams(location.search).get("mode");
 if (requestedMode === "en_linea") form.querySelector('[value="en_linea"]').checked = true;
+form.querySelector('button[type="submit"]').disabled = false;
 

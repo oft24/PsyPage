@@ -49,10 +49,9 @@ def test_profile_photo_without_office_hero_and_doctoralia_link(client):
 
 def test_verified_testimonials_are_rendered(client):
     home = client.get("/").get_data(as_text=True)
-    assert "Me sentí muy cómodo en la primera cita" in home
-    assert "Una persona muy profesional, amable y capacitada" in home
-    assert "Me gustó mucho la atención brindada" in home
-    assert "Consultar las 81 opiniones en Doctoralia" in home
+    assert "Resúmenes de opiniones públicas" in home
+    assert "Leer las opiniones originales en Doctoralia" in home
+    assert 'aria-label="5 de 5 estrellas"' not in home
 
 
 def test_professional_profile_and_service_summaries_are_rendered(client):
@@ -64,7 +63,7 @@ def test_professional_profile_and_service_summaries_are_rendered(client):
     assert "Maestría en Terapia Cognitivo Conductual" not in home
     assert "Cédula profesional: 11986633" in about
     assert "Maestría en Terapia Breve Sistémica" in about
-    assert "81 opiniones publicadas en Doctoralia" in about
+    assert "Opiniones públicas disponibles en Doctoralia" in about
     assert 'href="/servicios#depresion"' in home
     assert 'id="depresion"' in services
     assert "Codependencia y dificultades relacionales" in services
