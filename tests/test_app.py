@@ -123,3 +123,15 @@ def test_contact_uses_direct_channels_without_storage_form(client):
     assert 'id="contact-form"' not in contact
     assert "Este sitio no guarda mensajes ni datos de contacto" in contact
     assert 'href="/agendar"' in contact
+
+
+def test_www_redirects_to_canonical_domain(client):
+    response = client.get(
+        "/agendar?mode=en_linea",
+        base_url="https://www.psicologamaryluna.com",
+    )
+
+    assert response.status_code == 308
+    assert response.headers["Location"] == (
+        "https://psicologamaryluna.com/agendar?mode=en_linea"
+    )

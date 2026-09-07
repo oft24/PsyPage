@@ -3,7 +3,7 @@ import secrets
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, g
+from flask import Flask, g, redirect, request
 
 from .pages import pages
 
@@ -53,6 +53,9 @@ def create_app(test_config=None):
     @app.before_request
     def create_csp_nonce():
         g.csp_nonce = secrets.token_urlsafe(16)
+        if request.host.split(":", 1)[0].lower() == "www.psicologamaryluna.com":
+            target = f"{app.config['SITE_URL'].rstrip('/')}{request.full_path}"
+            return redirect(target.rstrip("?"), code=308)
 
     @app.after_request
     def secure_response(response):
