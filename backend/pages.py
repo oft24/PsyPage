@@ -14,7 +14,7 @@ def inject_site_settings():
             "phone": current_app.config["CONTACT_PHONE"],
             "email": current_app.config["CONTACT_EMAIL"],
             "whatsapp": current_app.config["WHATSAPP_NUMBER"],
-            "price": current_app.config["SESSION_PRICE"],
+            "prices": [("Terapia individual", "$1,000"), ("Terapia de pareja", "$1,200"), ("Terapia familiar", "$1,200")],
             "maps_url": current_app.config["GOOGLE_MAPS_URL"],
             "doctoralia_url": current_app.config["DOCTORALIA_URL"],
             "year": date.today().year,

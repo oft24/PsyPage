@@ -1,0 +1,10 @@
+<section class="section section-tint" aria-labelledby="prices-title">
+  <div class="container">
+    <header class="section-heading"><span class="pill">Precios por sesión</span><h2 id="prices-title">Elige el acompañamiento que necesitas</h2><p>Precios en pesos mexicanos. Solicita tu fecha por WhatsApp.</p></header>
+    <div class="card-grid">
+      {% for name, amount in site.prices %}
+      <a class="info-card" href="{{ url_for('pages.booking') }}"><h3>{{ name }}</h3><p class="service-meta"><strong>{{ amount }} MXN</strong> por sesión</p><span class="text-link">Solicitar cita <span aria-hidden="true">↗</span></span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

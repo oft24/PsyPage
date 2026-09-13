@@ -12,7 +12,9 @@
         <fieldset><legend>Modalidad de atención</legend><div class="choice-row"><label><input type="radio" name="mode" value="presencial" checked><span>⌾ Presencial</span></label><label><input type="radio" name="mode" value="en_linea"><span>▣ En línea</span></label></div></fieldset>
         <div class="form-grid"><label class="span-2">¿Cómo te llamas?<input name="name" autocomplete="given-name" minlength="2" maxlength="100" required></label></div>
         <p>Podremos responderte al mismo WhatsApp desde el que envíes la solicitud.</p>
-        <dl class="session-facts"><div><dt>Duración</dt><dd>50–60 minutos</dd></div><div><dt>Inversión</dt><dd>{{ site.price }}</dd></div></dl>
+        <dl class="session-facts"><div><dt>Duración</dt><dd>50–60 minutos</dd></div></dl>
+        <h3>Precios por sesión</h3>
+        <dl>{% for name, amount in site.prices %}<div><dt>{{ name }}</dt><dd><strong>{{ amount }} MXN</strong></dd></div>{% endfor %}</dl>
       </div>
       <div class="booking-calendar">
         <h2>¿Cuándo te gustaría asistir?</h2>
